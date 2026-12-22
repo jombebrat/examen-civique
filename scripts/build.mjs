@@ -253,6 +253,16 @@ const videoTag = (v) => `<div class="clip-w"><video class="clip" controls preloa
 const videoLd = (v) => ({ "@context": "https://schema.org", "@type": "VideoObject", name: v.titre, description: v.description, thumbnailUrl: [abs(`/assets/videos/${v.slug}.webp`)], uploadDate: `${v.date}T08:00:00+01:00`, duration: `PT${v.duree}S`, contentUrl: abs(`/assets/videos/${v.slug}.mp4`), inLanguage: "fr" });
 
 /* ---------- Accueil ---------- */
+// Paysage de papier découpé au bas de l'accueil ; le drapeau ondule grâce à de fines bandes décalées
+const PAYSAGE = readFileSync(join(ROOT, "src/site/paysage.svg"), "utf8").replace(/<!--.*?-->/g, "").replace(/>\s+</g, "><").trim()
+  .replace("__DRAPEAU__", Array.from({ length: 12 }, (_, i) => `<path style="--i:${i}" fill="var(--py-${["d1", "d2", "d3"][Math.floor(i / 4)]})" d="M${890 + i * 4.5} 46h5.8v32h-5.8z"/>`).join(""));
+// Animations de l'accueil : sans JavaScript ou avec « réduire les animations », tout est affiché tout de suite
+const ANIME = `(function(){if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var H=innerHeight,A=[].slice;
+var sc=document.querySelector("[data-anime]");if(sc)new IntersectionObserver(function(e){sc.classList.toggle("joue",e[0].isIntersecting)},{threshold:.35}).observe(sc);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add("vu");setTimeout(function(){e.target.classList.remove("rv","vu");e.target.style.removeProperty("--d")},1100)})},{rootMargin:"0px 0px -8% 0px"});
+A.call(document.querySelectorAll(".home .shead,.home .list-card,.home .theme-card,.home .clips-row,.home .modes-3>div,.home .story,.home .livret,.home .guides li")).forEach(function(x){if(x.getBoundingClientRect().top<H)return;var p=x.parentNode.children,i=A.call(p).indexOf(x);x.style.setProperty("--d",x.classList.contains("shead")?"0ms":Math.min(i,5)*(innerWidth>700?70:0)+"ms");x.classList.add("rv");io.observe(x)});
+var nb=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;nb.unobserve(e.target);var n=e.target.firstChild,t=n.data,m=/^\\d+/.exec(t);if(!m)return;var v=+m[0],r=t.slice(m[0].length),t0=null;function f(now){if(t0===null)t0=now;var k=Math.min(1,(now-t0)/900);n.data=k<1?Math.round(v*(1-Math.pow(1-k,3)))+r:t;if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)})},{threshold:.6});
+A.call(document.querySelectorAll(".home .fact b")).forEach(function(x){nb.observe(x)})})();`;
 function home() {
   const rows = themes.map((t) => {
     const qs = byTheme(t.id);
@@ -301,6 +311,7 @@ function home() {
     <div class="fact"><b>32/40</b><span>pour réussir (80 %)</span></div>
     <div class="fact"><b>3</b><span>listes officielles</span></div>
   </div>
+  <div class="paysage-w" data-anime>${PAYSAGE}</div>
 </section>
 
 <section class="band alt" id="listes">
@@ -372,6 +383,7 @@ ${faq.map(([q, a]) => `<details><summary>${typo(q)}</summary><p>${typo(a)}</p></
   </div>
   <div class="more ctas"><a class="btn primary big" href="${href("/reviser/")}" data-ev="accueil-cta-fin">Commencer à apprendre</a></div>
 </section>
+<script>${ANIME}</script>
 `;
   const ld = [
     { "@context": "https://schema.org", "@type": "WebSite", name: NAME, alternateName: ["CoqCivique", "coqcivique.com"], url: abs("/"), inLanguage: "fr" },
@@ -1168,7 +1180,7 @@ function legal() {
   const donnees = SB_ON ? `
 <p><b>Responsable du traitement :</b> ${esc(e.nom)}, joignable à ${contact}.</p>
 <h3>Adresse email et progression</h3>
-<p>Si vous indiquez votre adresse email, nous l’enregistrons avec votre progression de révision (questions vues, réponses sues, résultats des examens blancs), la date et la page où vous l’avez indiquée. Finalité : retrouver votre progression sur vos appareils. Base légale : l’exécution du service que vous demandez. L’éditeur peut aussi consulter ces informations pour répondre à vos demandes et améliorer le site (intérêt légitime) ; il ne les communique à personne. Il n’y a pas de mot de passe : une personne qui saisit votre adresse sur le site peut voir et modifier cette progression. Durée de conservation : 3 ans après votre dernière activité, ou jusqu’à votre demande de suppression.</p>
+<p>Si vous indiquez votre adresse email, nous l’enregistrons avec votre progression de révision (questions vues, réponses sues, résultats des examens blancs, date de votre examen si vous la notez), la date et la page où vous l’avez indiquée. Finalité : retrouver votre progression sur vos appareils. Base légale : l’exécution du service que vous demandez. L’éditeur peut aussi consulter ces informations pour répondre à vos demandes et améliorer le site (intérêt légitime) ; il ne les communique à personne. Il n’y a pas de mot de passe : une personne qui saisit votre adresse sur le site peut voir et modifier cette progression. Durée de conservation : 3 ans après votre dernière activité, ou jusqu’à votre demande de suppression.</p>
 <h3>Nouvelles de ${esc(NAME)}</h3>
 <p>Uniquement si vous cochez la case prévue : envoi occasionnel de nouvelles du site. Base légale : votre consentement, dont nous conservons la date comme preuve, et que vous pouvez retirer à tout moment en nous écrivant ou par le lien présent dans chaque message.</p>
 <h3>Résultat d’examen et témoignage (facultatifs)</h3>

@@ -1,0 +1,23 @@
+<svg class="paysage" viewBox="0 0 1600 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <g class="py-soleil"><circle cx="1010" cy="92" r="46" fill="var(--py-or)"/></g>
+  <g class="py-nuage py-n1" fill="var(--py-nuage)"><path d="M470 92a20 20 0 0 1 4-40 30 30 0 0 1 56-8 24 24 0 0 1 38 18 15 15 0 0 1 0 30z"/></g>
+  <g class="py-nuage py-n2" fill="var(--py-nuage)"><path d="M1080 72a16 16 0 0 1 3-32 25 25 0 0 1 46-7 20 20 0 0 1 32 15 12 12 0 0 1 0 24z"/></g>
+  <g class="py-nuage py-n1" fill="var(--py-nuage)"><path d="M70 82a16 16 0 0 1 3-32 25 25 0 0 1 46-7 20 20 0 0 1 32 15 12 12 0 0 1 0 24zM1440 96a16 16 0 0 1 3-32 25 25 0 0 1 46-7 20 20 0 0 1 32 15 12 12 0 0 1 0 24z"/></g>
+  <path fill="var(--py-c1)" d="M0 176Q170 116 360 172T720 158T1090 164T1420 146T1600 170V240H0z"/>
+  <!-- Mont-Saint-Michel -->
+  <g><path fill="var(--py-v2)" d="M120 220Q150 172 236 164T352 220z"/><path fill="var(--py-pierre)" d="M168 186h22v-18h20v-16h52v16h20v18h22v34H168z"/><path fill="var(--py-pierre2)" d="M214 152v-34h44v34z"/><path fill="var(--py-bleu)" d="M210 152l8-14h36l8 14zM226 118l10-62 10 62z"/><path fill="var(--py-nuit)" d="M192 194h10v14h-10zM230 128h12v16h-12zM270 194h10v14h-10zM231 172h10v14h-10z"/></g>
+  <!-- Tour Eiffel -->
+  <g fill="var(--py-tour)"><path d="M656 24l3-20h2l3 20 3 16 7 60 12 50h-52l12-50 7-60z"/><path d="M628 150h64v9h-64zM644 98h32v7h-32z"/><path d="M632 159h56q8 34 28 61h-26q-7-34-30-34t-30 34h-26q20-27 28-61z"/><path d="M652 34h16v6h-16z"/></g>
+  <path fill="var(--bg)" d="M660 62l7 32h-14zM660 112l11 32h-22z" opacity=".55"/>
+  <!-- Maisons -->
+  <g><path fill="var(--py-pierre)" d="M736 170h44v50h-44z"/><path fill="var(--py-rouge)" d="M730 172l28-24 28 24z"/><path fill="var(--py-nuit)" d="M746 182h9v12h-9zM762 182h9v12h-9z"/><path fill="var(--py-rose)" d="M1012 160h40v60h-40z"/><path fill="var(--py-bleu)" d="M1006 162l10-20h32l10 20z"/><path fill="var(--py-nuit)" d="M1021 172h8v12h-8zM1036 172h8v12h-8zM1021 194h8v12h-8zM1036 194h8v12h-8z"/><path fill="var(--py-pierre)" d="M1052 176h38v44h-38z"/><path fill="var(--py-rouge)" d="M1047 178l24-20 24 20z"/><path fill="var(--py-nuit)" d="M1066 188h10v12h-10z"/></g>
+  <!-- Mairie -->
+  <g><path fill="var(--py-pierre)" d="M812 150h152v70H812z"/><path fill="var(--py-bleu)" d="M806 152l12-22h140l12 22z"/><path fill="var(--py-pierre2)" d="M860 118h56v102h-56z"/><path fill="var(--py-bleu)" d="M853 120l35-26 35 26z"/><circle cx="888" cy="134" r="8" fill="var(--py-papier)"/><path fill="none" stroke="var(--py-nuit)" stroke-width="2" stroke-linecap="round" d="M888 129v5l3 3"/><path fill="var(--py-nuit)" d="M824 162h12v18h-12zM842 162h12v18h-12zM922 162h12v18h-12zM940 162h12v18h-12zM824 192h12v18h-12zM842 192h12v18h-12zM922 192h12v18h-12zM940 192h12v18h-12zM878 220v-22a10 10 0 0 1 20 0v22zM872 154h32v5h-32z"/><path fill="var(--py-nuit)" d="M886 44h4v54h-4z"/><g class="py-drapeau">__DRAPEAU__</g></g>
+  <!-- Arc de Triomphe -->
+  <g><path fill="var(--py-pierre2)" d="M1290 112h132v108h-34v-44a32 32 0 0 0-64 0v44h-34z"/><path fill="var(--py-pierre)" d="M1284 104h144v14h-144zM1284 134h144v6h-144z"/><path fill="var(--py-tour)" d="M1300 152h14v28h-14zM1398 152h14v28h-14z"/></g>
+  <!-- Arbres -->
+  <g><path fill="var(--py-tronc)" d="M577 190h6v30h-6zM709 196h6v24h-6zM986 192h6v28h-6zM1126 190h6v30h-6zM430 192h6v28h-6zM1226 194h6v26h-6zM1500 192h6v28h-6zM60 194h6v26h-6z"/><g fill="var(--py-v2)"><circle cx="580" cy="178" r="24"/><circle cx="712" cy="186" r="16"/><circle cx="989" cy="182" r="18"/><circle cx="1229" cy="184" r="18"/><circle cx="63" cy="184" r="18"/></g><g fill="var(--py-v3)"><circle cx="433" cy="180" r="21"/><circle cx="1129" cy="178" r="23"/><circle cx="1503" cy="180" r="21"/></g></g>
+  <path fill="var(--py-v1)" d="M0 218Q400 210 800 217T1600 214V240H0z"/>
+  <!-- TGV -->
+  <g class="py-train"><path fill="var(--py-train)" d="M0 206h330q34 2 52 22 2 6-6 6H0z"/><path fill="var(--py-bleu)" d="M0 222h374l8 8q0 4-6 4H0z"/><path fill="var(--py-nuit)" d="M14 211h300v7H14zM332 210q16 3 25 11h-25z"/><path fill="var(--py-train)" d="M92 206h4v28h-4zM196 206h4v28h-4zM300 206h4v28h-4z"/></g>
+</svg>

@@ -131,7 +131,7 @@ The audience reads French at A2–B1, mostly on a phone. That decides density: o
 - One display family (Atkinson Hyperlegible Next ExtraBold) over the hyperlegible body face.
 - Hairline lists instead of stacks of cards; cards only for things you click.
 - One filled button per view; every other action is an underlined text link.
-- A single authored motion: the correct quiz answer settling in green.
+- Little motion, all of it finite: the correct quiz answer settling in green, and the paper landscape of the home page.
 
 ## Colors
 
@@ -236,6 +236,12 @@ Cut-paper drawings on a flat pastel ground, one object per picture, no gradients
 
 ### Videos
 Vertical clips (`assets/videos`, list in `data/videos.json`) with a poster and one round play button; nothing loads before the tap. They live on `/videos/` and on the matching question pages. Sources in `tools/clips`.
+
+### Motion on the home page
+A cut-paper French landscape (`src/site/paysage.svg`) closes the hero: the sun rises, clouds drift, the town hall flag waves, a train crosses once. Everything stops within 5 seconds and replays when the landscape comes back on screen. Below it, headings and cards rise 18px as they appear, once. The h1 slides but is never hidden; with "reduce motion" or without JavaScript everything is shown at once. No parallax, no loops, no bounce.
+
+### Today panel (app)
+One filled button: the daily review (up to 10 questions seen on an earlier day, mistakes first) when there is one, otherwise the next lesson; the other step is an outlined row. Then the daily goal, then the exam date with a suggested pace. Never promise a pass.
 
 ### Invitation bar
 One slim row at the bottom: mascot, five words, one button, close. Never a panel that covers the text.

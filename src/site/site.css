@@ -680,3 +680,37 @@ main.wrap:not(.wide) .livret .btn{ grid-column:2; grid-row:1 / span 2; margin:0;
 .clip-play svg{ margin-left:4px; }
 .clip-play:focus-visible{ outline-offset:-4px; border-radius:16px; }
 @media (max-width:480px){ .clip-play{ padding-bottom:4%; } .clip-play span{ width:46px; height:46px; } .clip-play svg{ width:20px; height:20px; margin-left:3px; } }
+
+/* ---------- Accueil : paysage et animations ----------
+   Chaque mouvement s'arrête de lui-même en 5 secondes au plus et rejoue quand le paysage revient à l'écran. */
+:root{ --py-or:#F6C667; --py-nuage:#E3ECF5; --py-c1:#DCE9E3; --py-v1:#A9C99A; --py-v2:#8FB47C; --py-v3:#4FA39B; --py-pierre:#F3DDB0; --py-pierre2:#FBEFD6; --py-rose:#F7DAD0; --py-papier:#FFFDF6;
+  --py-bleu:#2F63B0; --py-rouge:#E2492F; --py-nuit:#22355E; --py-tour:#B9764A; --py-tronc:#7A4B35; --py-train:#E8EDF4; --py-d1:#2F63B0; --py-d2:#DDE4EE; --py-d3:#E2492F; }
+@media (prefers-color-scheme: dark){ :root{ --py-or:#C99B45; --py-nuage:#1C2740; --py-c1:#182A35; --py-v1:#2C4A3C; --py-v2:#3A6650; --py-v3:#2B6F6B; --py-pierre:#A8926A; --py-pierre2:#C2AF88; --py-rose:#A67F74; --py-papier:#EFE8D6;
+  --py-bleu:#3C64A3; --py-rouge:#B0432F; --py-nuit:#152039; --py-tour:#A56C47; --py-tronc:#5A3A2B; --py-train:#A9B4C6; --py-d2:#E8ECF4; } }
+.home .band-hero{ padding-bottom:0; }
+.paysage-w{ width:100vw; margin:clamp(20px, 3vw, 36px) calc(50% - 50vw) 0; overflow:hidden; line-height:0; }
+.paysage{ display:block; width:100%; height:clamp(150px, 15vw, 250px); }
+.py-train{ transform:translateX(-460px); }
+.joue .py-train{ animation:py-train 4.6s linear .3s both; }
+.joue .py-soleil{ animation:py-soleil 1.8s cubic-bezier(.16,1,.3,1) both; }
+.joue .py-n1{ animation:py-nuage 5s cubic-bezier(.3,.1,.3,1) both; }
+.joue .py-n2{ animation:py-nuage 5s cubic-bezier(.3,.1,.3,1) reverse both; }
+.joue .py-drapeau path{ animation:py-drapeau 1.2s ease-in-out calc(var(--i) * 70ms) 3; }
+@keyframes py-train{ from{ transform:translateX(-460px); } to{ transform:translateX(1640px); } }
+@keyframes py-soleil{ from{ transform:translateY(70px); } to{ transform:none; } }
+@keyframes py-nuage{ from{ transform:translateX(-46px); } to{ transform:none; } }
+@keyframes py-drapeau{ 0%, 100%{ transform:none; } 30%{ transform:translateY(-3.5px); } 70%{ transform:translateY(3.5px); } }
+/* Arrivée : le titre glisse sans jamais être masqué, le reste suit */
+@media (prefers-reduced-motion: no-preference){
+  .home .hero-text h1{ animation:ac-glisse .6s cubic-bezier(.16,1,.3,1) both; }
+  .home .hero-text > :not(h1):not([hidden]), .home .hq{ animation:ac-monte .6s cubic-bezier(.16,1,.3,1) both; }
+  .home .hero-text > .lead{ animation-delay:70ms; } .home .hero-text > .ctas{ animation-delay:140ms; } .home .hero-text > .trust{ animation-delay:210ms; } .home .hq{ animation-delay:160ms; }
+  .home .rv{ opacity:0; transform:translateY(18px); }
+  .home .rv.vu{ opacity:1; transform:none; transition:opacity .55s ease-out var(--d, 0ms), transform .65s cubic-bezier(.16,1,.3,1) var(--d, 0ms); }
+  .home .faq-list details[open] > p{ animation:hq-in .28s cubic-bezier(.16,1,.3,1) both; }
+  .home .theme-card img, .home .clip-card img, .home .livret img{ transition:transform .3s cubic-bezier(.16,1,.3,1); }
+}
+@media (hover:hover) and (prefers-reduced-motion: no-preference){ .home .theme-card:hover img, .home .clip-card:hover img, .home .livret:hover img{ transform:translateY(-4px); } }
+@media print{ .home .rv{ opacity:1; transform:none; } .paysage-w{ display:none; } }
+@keyframes ac-glisse{ from{ transform:translateY(14px); } to{ transform:none; } }
+@keyframes ac-monte{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }

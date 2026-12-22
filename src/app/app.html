@@ -107,7 +107,7 @@ sup{ font-size:.66em; line-height:0; vertical-align:.45em; }
 .big{ font-family:var(--display); font-weight:800; font-size:44px; line-height:1; font-variant-numeric:tabular-nums; }
 .big small{ font-size:20px; color:var(--muted); font-weight:700; }
 .lbl{ font-size:13px; color:var(--muted); }
-.due{ font-size:14px; background:var(--accent-weak); color:var(--accent); border-radius:999px; padding:5px 12px; font-weight:700; }
+.due{ font-size:14px; background:var(--accent-weak); color:var(--accent); border-radius:999px; padding:5px 12px; font-weight:700; border:0; cursor:pointer; min-height:36px; }
 .bar{ display:flex; height:10px; border-radius:999px; overflow:hidden; background:var(--sunk); }
 .bar span{ display:block; height:100%; }
 .bar .m{ background:var(--good); } .bar .l{ background:var(--accent); opacity:.55; }
@@ -120,8 +120,8 @@ h2.sec{ font-family:var(--display); font-weight:700; font-size:20px; margin:28px
 .listrow{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 12px; margin:0 0 16px; }
 .listsw{ display:contents; }
 .listrow .helpsw{ margin-left:auto; }
-.lsel{ display:inline-flex; align-items:center; gap:8px; font-size:13.5px; color:var(--muted); }
-.lsel .box{ position:relative; display:inline-flex; }
+.lsel{ max-width:100%; min-width:0; display:inline-flex; align-items:center; gap:8px; font-size:13.5px; color:var(--muted); }
+.lsel .box{ position:relative; display:inline-flex; min-width:0; }
 .lsel select{ -webkit-appearance:none; appearance:none; font:inherit; font-size:15px; font-weight:700; color:var(--accent); background:var(--accent-weak);
   border:1.5px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius:999px; padding:7px 36px 7px 14px; cursor:pointer; max-width:100%; }
 .lsel select:focus-visible{ outline:2.5px solid var(--accent); outline-offset:2px; }
@@ -227,6 +227,20 @@ h2.sec{ font-family:var(--display); font-weight:700; font-size:20px; margin:28px
 .gbar{ height:10px; background:var(--sunk); border-radius:99px; overflow:hidden; }
 .gbar span{ display:block; height:100%; background:var(--good); border-radius:99px; transition:width .4s; }
 .goal .streak{ grid-row:span 2; }
+@media (max-width:350px){ .nodes{ --xk:.6; } }
+/* Deuxième étape du jour, sous le bouton principal */
+.then{ display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:52px; padding:9px 14px; text-align:left; cursor:pointer; background:var(--surface); border:1.5px solid var(--line); border-radius:12px; }
+.then:hover{ border-color:var(--accent); } .then .go{ width:20px; min-height:0; flex:none; color:var(--muted); }
+.then .lbl{ display:block; font-size:13.5px; } .then b{ font-size:16px; line-height:1.3; }
+.rev-ok{ display:flex; align-items:center; gap:8px; margin:0; font-size:15px; font-weight:700; color:var(--good); } .rev-ok svg{ width:20px; height:20px; flex:none; }
+/* Date de l'examen */
+.xd{ display:grid; grid-template-columns:auto minmax(0,1fr); gap:12px; border-top:1px solid var(--line); padding-top:14px; }
+.xd .xi{ color:var(--accent); line-height:0; padding-top:1px; } .xd b{ font-size:16px; line-height:1.35; }
+.xd p{ margin:3px 0 0; font-size:15px; line-height:1.45; color:var(--muted); } .xd p b{ font-size:inherit; color:var(--ink); }
+.xd-l{ display:flex; flex-wrap:wrap; gap:4px 20px; } .xd-l .linkbtn{ font-size:15px; font-weight:700; color:var(--accent); min-height:36px; }
+.xd.edit{ grid-template-columns:minmax(0,1fr); gap:8px; } .xd.edit label{ font-weight:700; font-size:16px; }
+.xd-f{ display:flex; flex-wrap:wrap; gap:10px; } .xd-f input{ flex:1 1 170px; min-width:0; min-height:48px; font:inherit; font-size:16px; padding:8px 12px; border-radius:12px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); } .xd-f .btn{ min-height:48px; font-size:16px; }
+.xd .err{ color:var(--bad); font-weight:700; }
 .unit{ margin-top:10px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r); }
 .unit > summary{ list-style:none; cursor:pointer; display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:12px; align-items:center; padding:14px 16px; }
 .unit > summary::-webkit-details-marker{ display:none; }
@@ -237,7 +251,7 @@ h2.sec{ font-family:var(--display); font-weight:700; font-size:20px; margin:28px
 .unit .mini span{ height:100%; background:var(--c); }
 .unit .chev{ color:var(--muted); transition:transform .2s; } .unit[open] .chev{ transform:rotate(90deg); }
 .nodes{ display:flex; flex-direction:column; align-items:center; gap:12px; padding:4px 16px 22px; }
-.node{ --x:0px; transform:translateX(var(--x)); display:grid; justify-items:center; gap:5px; background:none; border:0; padding:0; cursor:pointer; color:var(--ink); font:inherit; }
+.node{ --x:0px; transform:translateX(calc(var(--x) * var(--xk, 1))); display:grid; justify-items:center; gap:5px; background:none; border:0; padding:0; cursor:pointer; color:var(--ink); font:inherit; }
 .node .dot{ width:62px; height:62px; border-radius:50%; display:grid; place-items:center; font-family:var(--display); font-weight:800; font-size:22px; background:var(--surface); color:var(--muted); box-shadow:inset 0 0 0 1.5px var(--line); transition:transform .12s ease-out; }
 .node:active .dot{ transform:translateY(1px); }
 .node.prac .dot{ border-radius:20px; }
@@ -542,6 +556,8 @@ function rerender() {
 
 /* ---------- Progression : modèle et fusion ---------- */
 const empty = () => ({ v: 1, cards: {}, exams: [], u: 0, reset: 0, days: {} });
+// Date de l'examen, si la personne l'indique : { d: "2027-01-14" ou "" (retirée), t: moment du choix }
+const cleanDate = x => (x && typeof x === "object" && /^(\d{4}-\d{2}-\d{2})?$/.test(x.d) && +x.t ? { d: x.d, t: +x.t } : null);
 const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 function sanitize(o) {
   const p = empty();
@@ -553,6 +569,7 @@ function sanitize(o) {
   }
   if (Array.isArray(o.exams)) p.exams = o.exams.filter(e => e && +e.at).map(e => ({ at: +e.at, s: e.s | 0, n: e.n | 0 || EXAM_N, d: +e.d || 0 })).slice(0, 30);
   if (o.days && typeof o.days === "object") Object.keys(o.days).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort().slice(-400).forEach(k => { p.days[k] = Math.max(0, o.days[k] | 0); });
+  const xd = cleanDate(o.date); if (xd) p.date = xd;
   return p;
 }
 function merge(a, b) {
@@ -568,6 +585,7 @@ function merge(a, b) {
   out.exams = [...ex.values()].sort((x, y) => y.at - x.at).slice(0, 30);
   out.days = {};
   for (const src of [a, b]) for (const k in (src.days || {})) out.days[k] = Math.max(out.days[k] || 0, src.days[k] || 0);
+  const xd = [a.date, b.date].filter(x => x && x.t >= R).sort((x, y) => y.t - x.t)[0]; if (xd) out.date = xd;
   return out;
 }
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -585,6 +603,13 @@ function stats(list) {
   return { m, l, n: list.length - m - l, total: list.length };
 }
 const isDue = (r, now) => r && r.due <= now;
+/* Révision du jour : les questions vues un jour précédent et arrivées à échéance, les erreurs d'abord */
+const REV_N = 10;
+function reviewList(now = Date.now()) {
+  const today = dayKey(now);
+  return [...CARDS, ...SITS].map(c => ({ k: c.k, r: P.cards[c.k] })).filter(x => isDue(x.r, now) && dayKey(x.r.t) !== today)
+    .sort((a, b) => (a.r.b ? 1 : 0) - (b.r.b ? 1 : 0) || a.r.due - b.r.due).map(x => x.k);
+}
 const weakList = () => [...CARDS, ...SITS].filter(c => { const r = P.cards[c.k]; return r && r.w > 0 && r.b < MASTERED; });
 
 /* ---------- Stockage local + synchronisation ---------- */
@@ -683,17 +708,17 @@ function readyMsg(r) {
   if (!r.exams) return r.v < 40 ? "Suivez votre parcours, une leçon par jour, puis faites un examen blanc." : "Bien avancé ! Faites un examen blanc pour mesurer votre niveau.";
   if (r.avg >= 0.85 && r.v >= 80) return "Vous êtes prêt : continuez quelques examens blancs pour garder le rythme.";
   if (r.v >= 65) return "Presque prêt : retravaillez vos erreurs et visez 36 sur 40.";
-  return "Continuez : une leçon par jour et vos questions « À revoir ».";
+  return "Continuez : une leçon par jour et votre révision du jour.";
 }
 function renderSummary() {
   const st = stats(CARDS), now = Date.now();
   const rd = readiness();
-  const due = CARDS.filter(c => isDue(P.cards[c.k], now)).length;
+  const due = reviewList(now).length;
   const pc = x => (100 * x / TOTAL).toFixed(2) + "%";
   $("#summary").innerHTML = `
     <div class="top">
       <div><div class="lbl">Réponses maîtrisées</div><div class="big">${st.m}<small> / ${TOTAL}</small></div></div>
-      ${due ? `<span class="due">${due} à revoir maintenant</span>` : `<span class="lbl">Rien à revoir pour l’instant</span>`}
+      ${due ? `<button type="button" class="due" data-act="revision">${due} à revoir</button>` : `<span class="lbl">Rien à revoir pour l’instant</span>`}
     </div>
     <div class="bar" role="img" aria-label="${st.m} maîtrisées, ${st.l} en cours, ${st.n} nouvelles"><span class="m" style="width:${pc(st.m)}"></span><span class="l" style="width:${pc(st.l)}"></span></div>
     <div class="legend">
@@ -809,17 +834,92 @@ function nextLesson() {
 const FLAME = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5-1.5 5-1.5 7.5 0 1.4 1 2.5 2.3 2.5 1.6 0 2.4-1.3 2.2-3.2C17.6 10.6 19 13 19 15.5 19 19.1 15.9 22 12 22s-7-2.9-7-6.5C5 10 10.5 7.5 12 2z"/></svg>`;
 const streakHtml = sk => `<div class="streak${sk ? " on" : ""}" title="Jours d’apprentissage consécutifs">${FLAME}<b>${sk}</b><span>jour${sk > 1 ? "s" : ""} de suite</span></div>`;
 const todayCount = () => (P.days || {})[dayKey()] || 0;
-const goalBar = () => { const n = todayCount(); return `<div class="gbar" role="img" aria-label="Objectif du jour : ${Math.min(n, DAILY_GOAL)} sur ${DAILY_GOAL}"><span style="width:${Math.min(100, 100 * n / DAILY_GOAL)}%"></span></div>`; };
+/* Date de l'examen et rythme conseillé : voir toutes les questions un peu avant le jour J, puis réviser */
+const parseDay = d => { const [y, m, j] = d.split("-").map(Number); return new Date(y, m - 1, j); };
+const daysUntil = d => Math.round((parseDay(d) - parseDay(dayKey())) / DAY);
+const longDate = d => { const x = d instanceof Date ? d : parseDay(d), y = x - Date.now() > 300 * DAY; return x.toLocaleDateString("fr-FR", Object.assign({ day: "numeric", month: "long" }, y ? { year: "numeric" } : {})).replace(/^1 /, "1er "); };
+const examDate = () => (P.date && P.date.d) || "";
+function planFor(d) {
+  const left = daysUntil(d), unseen = LESSONS.filter(l => ["new", "started"].includes(lessonState(l)));
+  const cards = unseen.reduce((n, l) => n + l.cards.filter(k => !P.cards[k]).length, 0);
+  const buffer = left >= 21 ? 7 : left >= 10 ? 3 : left >= 4 ? 1 : 0, learn = Math.max(1, left - buffer);
+  return { left, lessons: unseen.length, cards, learn, perDay: unseen.length / learn, end: new Date(parseDay(dayKey()).getTime() + (learn - 1) * DAY + DAY / 2) };
+}
+const MAX_LESSONS = 4;
+// L'objectif est fixé une fois par jour : il ne bouge pas pendant que l'on travaille
+function dayGoal() {
+  const d = examDate(); if (!d || daysUntil(d) <= 1) return DAILY_GOAL;
+  const id = [dayKey(), d, LIST].join("|");
+  try { const g = JSON.parse(lsGet("coq:objectif") || "null"); if (g && g.id === id && g.n) return g.n; } catch (e) {}
+  const p = planFor(d), n = Math.max(DAILY_GOAL, Math.min(MAX_LESSONS * LESSON_SIZE, Math.ceil(p.cards / p.learn)) + (Object.keys(P.cards).length ? REV_N : 0));
+  lsSet("coq:objectif", JSON.stringify({ id, n }));
+  return n;
+}
+function rhythm(p) {
+  if (!p.lessons) return "Toutes les questions sont vues. Gardez le rythme : la révision du jour et un examen blanc.";
+  if (p.perDay > MAX_LESSONS) return `Le temps est court pour tout voir : faites ${MAX_LESSONS} leçons par jour, et un examen blanc pour repérer vos points faibles.`;
+  const n = Math.ceil(p.perDay), w = Math.ceil(p.perDay * 7);
+  const pace = p.perDay > 0.85 ? `${n} leçon${n > 1 ? "s" : ""} par jour` : `${w} leçon${w > 1 ? "s" : ""} par semaine`;
+  return `Rythme conseillé : <b>${pace}</b>. Vous aurez vu toutes les questions le ${longDate(p.end)}${p.left - p.learn > 1 ? `, avec ${p.left - p.learn} jours pour réviser` : ""}.`;
+}
+let DATE_OPEN = false, DATE_ERR = "";
+const ICON_CAL = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg>`;
+function dateHtml() {
+  const d = examDate(), left = d ? daysUntil(d) : 0;
+  if (DATE_OPEN) {
+    const max = new Date(); max.setFullYear(max.getFullYear() + 2);
+    return `<form class="xd edit" id="dateForm" novalidate><label for="xdate">Date de votre examen</label>
+      <div class="xd-f"><input id="xdate" type="date" min="${dayKey()}" max="${dayKey(max)}" value="${left >= 0 ? d : ""}"${DATE_ERR ? ` aria-invalid="true" aria-describedby="xderr"` : ""}><button class="btn small" type="submit">Enregistrer</button></div>
+      ${DATE_ERR ? `<p class="err" id="xderr" role="alert">${DATE_ERR}</p>` : ""}
+      <div class="xd-l"><button type="button" class="linkbtn" data-act="date-close">Annuler</button>${d ? `<button type="button" class="linkbtn" data-act="date-clear">Retirer la date</button>` : ""}</div></form>`;
+  }
+  const wrap = (t, p, l) => `<div class="xd"><span class="xi">${ICON_CAL}</span><div><b>${t}</b><p>${p}</p><div class="xd-l">${l}</div></div></div>`;
+  const change = `<button type="button" class="linkbtn" data-act="date-open">Changer la date</button>`;
+  if (!d) return wrap("Vous avez une date d’examen ?", "Indiquez-la : vous saurez combien de leçons faire par jour.", `<button type="button" class="linkbtn" data-act="date-open">Ajouter ma date</button>`);
+  if (left < 0) return wrap("Votre examen est passé", "Comment cela s’est-il passé ? Votre retour aide les prochains candidats.", `${window.COQ_ID && window.COQ_ID.enabled ? `<button type="button" class="linkbtn" data-act="date-report">Donner mon résultat</button>` : ""}${change}`);
+  if (left === 0) return wrap("C’est aujourd’hui, bon courage !", "Prenez votre pièce d’identité et votre convocation, et arrivez en avance.", change);
+  return wrap(left === 1 ? "Votre examen est demain" : `Examen dans ${left} jours, le ${longDate(d)}`, left === 1 ? "Relisez vos erreurs, puis reposez-vous." : rhythm(planFor(d)), change);
+}
+function setDate(d) {
+  P.date = { d, t: Date.now() }; DATE_OPEN = false; DATE_ERR = ""; touch(); renderToday();
+  if (d) track("date-examen-" + LIST);
+}
+document.addEventListener("submit", e => {
+  if (e.target.id !== "dateForm") return;
+  e.preventDefault();
+  const v = $("#xdate").value, n = /^\d{4}-\d{2}-\d{2}$/.test(v) ? daysUntil(v) : NaN;
+  if (!(n >= 0 && n <= 731)) { DATE_ERR = isNaN(n) ? "Choisissez une date." : n < 0 ? "Cette date est passée. Choisissez une date à venir." : "Choisissez une date dans les deux ans."; renderToday(); $("#xdate").focus(); return; }
+  setDate(v);
+});
+const track = n => { try { if (window.COQ_ID && window.COQ_ID.event) window.COQ_ID.event(n); } catch (e) {} };
+const REV_KEY = "coq:revision";
+const reviewedToday = () => lsGet(REV_KEY) === dayKey();
+const goalBar = () => { const n = todayCount(); const g = dayGoal(); return `<div class="gbar" role="img" aria-label="Objectif du jour : ${Math.min(n, g)} sur ${g}"><span style="width:${Math.min(100, 100 * n / g)}%"></span></div>`; };
 function renderToday() {
   const box = $("#today"); if (!box) return;
-  const nx = nextLesson(), n = todayCount();
-  const goal = `<div class="goal"><div><div class="gl">Objectif du jour : <b>${Math.min(n, DAILY_GOAL)} / ${DAILY_GOAL}</b> questions${n >= DAILY_GOAL ? `<span class="done">Atteint, bravo !</span>` : ""}</div>${goalBar()}</div>${streakHtml(streak())}</div>`;
-  const coq = "";
-  if (!nx) { box.innerHTML = `${coq}<div class="nx"><div class="lbl">Parcours terminé</div><b>Bravo, vous avez vu toutes les leçons !</b><span>Place aux examens blancs pour vous mettre en conditions réelles.</span></div><button class="btn primary go" data-act="start-exam">Faire un examen blanc</button>${goal}`; return; }
-  const st = lessonState(nx), first = !Object.keys(P.cards).length;
-  box.innerHTML = `${coq}<div class="nx"><div class="lbl">${first ? "Votre première leçon" : st === "review" ? "À revoir" : "Leçon suivante"}</div>
-    <b>Thème ${nx.t}, ${lessonTitle(nx).toLowerCase()}</b><span>${plain(THEMES[nx.t - 1].name)}</span><span>${nx.cards.length} questions, environ 5 min</span></div>
-    <button class="btn primary go" data-act="lesson" data-l="${nx.key}">${first ? "Commencer à apprendre" : st === "started" ? "Continuer" : "Commencer la leçon"}</button>${goal}`;
+  const nx = nextLesson(), n = todayCount(), g = dayGoal(), due = reviewList().length, revN = Math.min(due, REV_N), done = reviewedToday();
+  const goal = `<div class="goal"><div><div class="gl">Objectif du jour : <b>${Math.min(n, g)} / ${g}</b> questions${n >= g ? `<span class="done">Atteint, bravo !</span>` : ""}</div>${goalBar()}</div>${streakHtml(streak())}</div>`;
+  const st = nx && lessonState(nx), first = !Object.keys(P.cards).length;
+  const min = Math.max(1, Math.round(revN / 3));
+  const pl = revN > 1 ? "s" : "";
+  const nxName = nx ? `Thème ${nx.t}, ${lessonTitle(nx).toLowerCase()}` : "";
+  const second = (label, title, act) => `<button type="button" class="then" ${act}><span><span class="lbl">${label}</span><b>${title}</b></span>${GO_SVG}</button>`;
+  const lessonAct = nx ? `data-act="lesson" data-l="${nx.key}"` : `data-act="start-exam"`;
+  let head;
+  if (due && !done) {
+    head = `<div class="nx"><div class="lbl">Révision du jour</div><b>${revN} question${pl} à revoir</b><span>Déjà vue${pl}, à retrouver avant de ${revN > 1 ? "les" : "l’"}${revN > 1 ? " " : ""}oublier. Environ ${min} min.</span></div>
+      <button class="btn primary go" data-act="revision">Commencer la révision</button>
+      ${second("Ensuite", nx ? nxName : "Examen blanc, 40 questions", lessonAct)}`;
+  } else {
+    const ok = done ? `<p class="rev-ok">${ICON_OK}<span>Révision du jour faite</span></p>` : "";
+    head = nx
+      ? `${ok}<div class="nx"><div class="lbl">${first ? "Votre première leçon" : st === "review" ? "À revoir" : "Leçon suivante"}</div>
+        <b>${nxName}</b><span>${plain(THEMES[nx.t - 1].name)}</span><span>${nx.cards.length} questions, environ 5 min</span></div>
+        <button class="btn primary go" data-act="lesson" data-l="${nx.key}">${first ? "Commencer à apprendre" : st === "started" ? "Continuer" : "Commencer la leçon"}</button>`
+      : `${ok}<div class="nx"><div class="lbl">Parcours terminé</div><b>Bravo, vous avez vu toutes les leçons !</b><span>Place aux examens blancs pour vous mettre en conditions réelles.</span></div><button class="btn primary go" data-act="start-exam">Faire un examen blanc</button>`;
+    if (due) head += second("Encore un peu de révision", `${revN} question${pl} à revoir`, `data-act="revision"`);
+  }
+  box.innerHTML = head + goal + dateHtml();
 }
 const OFFS = [0, 44, 66, 44, 0, -44, -66, -44];
 const ICON_OK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
@@ -854,6 +954,14 @@ function startLesson(key) {
   if (!learn) prepQuestion();
   show("study"); renderLesson();
 }
+/* Révision du jour : même déroulé que le quiz d'une leçon, une erreur revient à la fin */
+function startReview() {
+  const cards = reviewList().slice(0, REV_N); if (!cards.length) return goHome();
+  enBar(true);
+  S = { mode: "lesson", l: { key: "rev", kind: "rev", t: 0, i: 0, cards }, phase: "quiz", li: 0, queue: [...cards], qi: 0, opts: null, pick: null, first: {}, tries: {}, done: 0, cur: null };
+  prepQuestion(); track("revision-debut-" + LIST);
+  show("study"); renderLesson();
+}
 function prepQuestion() { S.cur = S.queue[S.qi]; S.opts = optionsFor(BY_K[S.cur]); S.pick = null; }
 function lessonProgress() {
   const learnN = S.l.kind === "know" ? S.l.cards.length : 0;
@@ -869,7 +977,7 @@ function illusOf(c) {
   return illusSrc(c.k) ? `<img class="illus" src="${illusSrc(c.k)}" width="960" height="600" alt="">` : "";
 }
 function renderLesson() {
-  const l = S.l, where = `Thème ${l.t}, ${lessonTitle(l).toLowerCase()}`;
+  const l = S.l, rev = l.kind === "rev", where = rev ? "Révision du jour" : `Thème ${l.t}, ${lessonTitle(l).toLowerCase()}`;
   if (S.phase === "learn") {
     const c = BY_K[l.cards[S.li]]; S.cur = c.k;
     setBar(where, `Apprendre ${S.li + 1} / ${l.cards.length}`, lessonProgress());
@@ -896,7 +1004,7 @@ function renderLesson() {
     setBar(where, `Quiz ${Math.min(S.qi + 1, S.queue.length)} / ${S.queue.length}`, lessonProgress());
     $("#stage").innerHTML = `
       <article class="card" style="--c:${tcol(c.t)}">
-        <div class="meta"><span class="step quiz">${S.qi >= S.l.cards.length ? "Encore une fois" : "Quiz"}</span>${speakBtn()}</div>
+        <div class="meta"><span class="step quiz">${S.qi >= S.l.cards.length ? "Encore une fois" : rev ? "Révision" : "Quiz"}</span>${speakBtn()}</div>
         <p class="q">${c.q}</p>${answered ? "" : enBlock(c, false)}
         <div class="opts">${S.opts.map((o, i) => {
           let cls = "opt"; if (answered) cls += o.ok ? " ok" : (i === S.pick ? " ko" : " dim");
@@ -910,14 +1018,14 @@ function renderLesson() {
   // Fin de leçon
   setBar(where, "Terminé", 1);
   const n = l.cards.length, firstOk = l.cards.filter(k => S.first[k]).length, sk = streak();
-  const u = UNITS.find(x => x.t === l.t), unitDone = u.lessons.every(x => ["done", "review"].includes(lessonState(x)));
+  const u = UNITS.find(x => x.t === l.t), unitDone = !!u && u.lessons.every(x => ["done", "review"].includes(lessonState(x)));
   const nx = nextLesson();
   const nudge = saveNudge();
   $("#stage").innerHTML = `<div class="panel lesson-done">${DATA.mascot ? `<img class="celebrate" src="${DATA.mascot}" width="120" height="120" alt="Le coq vous félicite">` : ""}
-    <h2>${unitDone ? `Thème ${l.t} terminé !` : "Leçon terminée !"}</h2>
-    <p class="lbl" style="font-size:15px">${firstOk === n ? "Sans faute, bravo !" : firstOk >= n * 0.75 ? "Très bien, continuez comme ça." : "C’est en se trompant qu’on retient : ces questions reviendront dans vos révisions."}</p>
+    <h2>${rev ? "Révision terminée !" : unitDone ? `Thème ${l.t} terminé !` : "Leçon terminée !"}</h2>
+    <p class="lbl" style="font-size:15px">${firstOk === n ? "Sans faute, bravo !" : firstOk >= n * 0.75 ? "Très bien, continuez comme ça." : "C’est en se trompant qu’on retient : ces questions reviendront dans votre révision du jour."}</p>
     <div class="stats"><div class="stat"><b>${firstOk} / ${n}</b><span>du premier coup</span></div><div class="stat"><b>${sk}</b><span>jour${sk > 1 ? "s" : ""} de suite</span></div></div>
-    <div class="lbl">Objectif du jour : ${Math.min(todayCount(), DAILY_GOAL)} / ${DAILY_GOAL} questions</div>${goalBar()}
+    <div class="lbl">Objectif du jour : ${Math.min(todayCount(), dayGoal())} / ${dayGoal()} questions</div>${goalBar()}
     ${nudge}
     <div class="row-btns">${nx ? `<button class="btn primary" data-act="lesson" data-l="${nx.key}">Leçon suivante</button>` : `<button class="btn primary" data-act="start-exam">Faire un examen blanc</button>`}<button class="btn" data-act="home">Mon parcours</button></div></div>`;
 }
@@ -943,7 +1051,7 @@ function lessonContinue() {
   const k = S.cur, wrong = !S.opts[S.pick].ok;
   if (wrong && S.tries[k] <= 2) S.queue.push(k);
   S.qi++;
-  if (S.qi >= S.queue.length) { S.phase = "done"; renderLesson(); window.scrollTo(0, 0); try { if (window.COQ_ID && window.COQ_ID.event) window.COQ_ID.event("lecon-finie-" + LIST); } catch (e) {} return; }
+  if (S.qi >= S.queue.length) { S.phase = "done"; if (S.l.kind === "rev") lsSet(REV_KEY, dayKey()); renderLesson(); window.scrollTo(0, 0); track((S.l.kind === "rev" ? "revision-finie-" : "lecon-finie-") + LIST); return; }
   prepQuestion(); renderLesson();
 }
 
@@ -1251,6 +1359,11 @@ document.addEventListener("click", e => {
     case "leave-no": S.leave = false; renderExam(); break;
     case "help": setHelp(HELP === b.dataset.l ? "" : b.dataset.l); break;
     case "helpbar": setHelp(HELP ? "" : HELP_PREF); break;
+    case "revision": startReview(); break;
+    case "date-open": DATE_OPEN = true; DATE_ERR = ""; renderToday(); $("#xdate").focus(); break;
+    case "date-close": DATE_OPEN = false; DATE_ERR = ""; renderToday(); break;
+    case "date-clear": setDate(""); break;
+    case "date-report": REP.open = true; showTab("progres"); renderReport(); $("#reportZone").scrollIntoView({ block: "start" }); break;
     case "lesson": startLesson(b.dataset.l); break;
     case "lnext": if (S && S.mode === "lesson") { S.li++; if (S.li >= S.l.cards.length) S.phase = "quizintro"; renderLesson(); window.scrollTo(0, 0); } break;
     case "lquiz": if (S && S.mode === "lesson") { S.phase = "quiz"; prepQuestion(); renderLesson(); } break;
@@ -1328,12 +1441,17 @@ if (LESSON[PARAMS.get("lecon")]) {
   try { const u = new URL(location.href); u.searchParams.delete("lecon"); history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (e) {}
   startLesson(lk);
 }
+// Lien direct vers la révision du jour : ?start=revision (sans question à revoir, on reste à l'accueil)
+if (PARAMS.get("start") === "revision") {
+  try { const u = new URL(location.href); u.searchParams.delete("start"); history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (e) {}
+  if (reviewList().length) startReview();
+}
 // Lien direct vers un examen blanc (page /examen-blanc/) : ?start=examen
 if (PARAMS.get("start") === "examen") {
   try { const u = new URL(location.href); u.searchParams.delete("start"); history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (e) {}
   startExam();
 }
-window.__civique = { merge, sanitize, pickExam, pickCards, stats, INTERVALS, streak, readiness, LESSONS, lessonState, nextLesson };
+window.__civique = { merge, sanitize, pickExam, pickCards, stats, INTERVALS, streak, readiness, LESSONS, lessonState, nextLesson, reviewList, planFor, dayGoal };
 })();
 </script>
 </body>
