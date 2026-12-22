@@ -84,6 +84,52 @@
     ask: function (why) { show(why || "", true); },
   };
   window.COQ_ID = ID;
+
+  /* Mises en situation : on répond en touchant une proposition, l'explication s'ouvre aussitôt */
+  var sit = document.querySelector("[data-sit]");
+  if (sit) sit.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest(".hq-o"); if (!b) return;
+    var box = b.parentNode; if (box.getAttribute("data-done")) return;
+    box.setAttribute("data-done", "1");
+    var ok = b.hasAttribute("data-ok");
+    Array.prototype.forEach.call(box.children, function (x) { x.disabled = true; if (x.hasAttribute("data-ok")) x.classList.add("ok"); });
+    if (!ok) b.classList.add("ko");
+    var rep = sit.querySelector(".sit-rep"), nx = sit.querySelector(".sit-next");
+    var fb = document.createElement("div"); fb.className = "hq-fb" + (ok ? " ok" : ""); fb.setAttribute("role", "status");
+    var t = document.createElement("b"); t.textContent = ok ? "Bonne réponse ! " : "Pas tout à fait. "; fb.appendChild(t);
+    fb.appendChild(document.createTextNode(sit.querySelector(".sit-d").textContent));
+    rep.parentNode.replaceChild(fb, rep); if (nx) nx.hidden = false;
+    // Même format que l'application : la réponse compte dans la progression
+    try {
+      var K = "civique259:v1", P = JSON.parse(localStorage.getItem(K) || "null") || { v: 1, cards: {}, exams: [], days: {} }; P.cards = P.cards || {}; P.days = P.days || {};
+      var now = Date.now(), IV = [0, 6e5, 864e5, 2592e5, 6048e5, 18144e5], k = sit.getAttribute("data-sit"), r = P.cards[k], n = ok ? Math.min(5, (r ? r.b : 0) + 1) : 0, d = new Date(now);
+      P.cards[k] = { b: n, due: now + IV[n], r: (r ? r.r : 0) + (ok ? 1 : 0), w: (r ? r.w : 0) + (ok ? 0 : 1), t: now };
+      var dk = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); P.days[dk] = (P.days[dk] || 0) + 1; P.u = now;
+      localStorage.setItem(K, JSON.stringify(P));
+    } catch (e) {}
+    ID.event("situation-reponse");
+  });
+
+  /* Vidéos : un grand bouton lecture sur l'affiche ; les commandes du navigateur arrivent au lancement.
+     Petite vignette : lecture en plein écran quand le navigateur le permet (l'iPhone le fait de lui-même). */
+  Array.prototype.forEach.call(document.querySelectorAll("video[data-clip]"), function (v) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "clip-play";
+    b.setAttribute("aria-label", "Lire la vidéo : " + v.getAttribute("aria-label"));
+    b.innerHTML = '<span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></span>';
+    v.controls = false; v.parentNode.appendChild(b);
+    b.addEventListener("click", function () {
+      b.remove(); v.controls = true;
+      if (v.offsetWidth < 280 && v.requestFullscreen) { try { var fs = v.requestFullscreen(); if (fs && fs.catch) fs.catch(function () {}); } catch (e) {} }
+      var pl = v.play(); if (pl && pl.catch) pl.catch(function () {}); v.focus();
+    });
+  });
+
+  /* Vidéos : une seule à la fois, et un compteur anonyme au premier lancement */
+  document.addEventListener("play", function (ev) {
+    var v = ev.target; if (!v.getAttribute || !v.getAttribute("data-clip")) return;
+    Array.prototype.forEach.call(document.querySelectorAll("video[data-clip]"), function (x) { if (x !== v) x.pause(); });
+    if (!v.__vu) { v.__vu = 1; ID.event("video-" + v.getAttribute("data-clip")); }
+  }, true);
   if (!ON) return;
 
   // Liens marqués data-ev (téléchargements de PDF) : un compteur anonyme par clic
@@ -161,6 +207,11 @@
     ".coq-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:#56607A;font-size:24px;line-height:1;cursor:pointer}" +
     ".coq-x:hover{background:#EDF0F6}" +
     ".coq-who{font-weight:700;color:#15203B;word-break:break-all}" +
+    ".coq-bar{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 10px;border-radius:16px}" +
+    ".coq-bar img{width:40px;height:40px;flex:none;border-radius:10px}" +
+    ".coq-bar p{flex:1;min-width:0;margin:0;line-height:1.25;color:#14203C}.coq-bar b{display:block;font-size:15.5px}.coq-bar span{font-size:13.5px;color:#56607A}" +
+    ".coq-bar .coq-btn{min-height:44px;padding:8px 14px;font-size:15px;flex:none}.coq-bar .coq-x{position:static;flex:none;width:44px;height:44px}" +
+    "@media (max-width:520px){.coq-bar span{display:none}}@media (max-width:350px){.coq-bar img{display:none}}" +
     ".coq-or{margin-top:12px;padding-top:12px;border-top:1px solid #E2E6EE}";
 
   var gate = null, why = "";
@@ -270,15 +321,11 @@
   function renderInvite() {
     var el = document.querySelector("[data-lecon]");
     var url = el ? el.getAttribute("data-lecon") : cfg.reviser, label = el ? el.getAttribute("data-lecon-label") : "";
-    var after = document.querySelector("[data-invite-title]"), custom = after ? after.getAttribute("data-invite-title") : "";
-    gate.innerHTML = '<div class="coq-card" role="dialog" aria-labelledby="coq-t" aria-describedby="coq-d">' +
-      '<button class="coq-x" type="button" aria-label="Fermer" data-coq="later" data-ev="invite-fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
-      '<div class="coq-head"><img src="' + esc(cfg.mascot || cfg.logo) + '" alt="" width="46" height="46"><div>' +
-      '<h2 id="coq-t">' + (label ? "Apprenez-la pour de bon" : esc(custom || "Apprenez l’examen civique, 5 minutes par jour")) + '</h2>' +
-      '<p id="coq-d">' + (label ? "Elle fait partie de la " + esc(label) + ". Apprenez-la avec Coq Civique, l’appli gratuite : des leçons courtes, puis un quiz." : "Coq Civique, c’est l’appli gratuite pour apprendre pas à pas : des leçons courtes sur les questions officielles, un quiz après chaque leçon et des examens blancs.") + '</p></div></div>' +
-      '<div class="coq-row"><a class="coq-btn" href="' + esc(url) + '" data-coq="go" data-ev="invite-apprendre">' + (label ? "Commencer cette leçon" : "Commencer à apprendre") + '</a>' +
-      '<button class="coq-btn alt" type="button" data-coq="later" data-ev="invite-plus-tard">Plus tard</button></div>' +
-      '<p class="coq-note">Gratuit, sans inscription ni mot de passe.</p></div>';
+    gate.innerHTML = '<div class="coq-card coq-bar" role="region" aria-label="Invitation à apprendre">' +
+      '<img src="' + esc(cfg.mascot || cfg.logo) + '" alt="" width="40" height="40">' +
+      '<p><b>' + (label ? "Retenez-la en 5 minutes" : "Apprenez en 5 minutes par jour") + '</b><span>Gratuit, sans inscription</span></p>' +
+      '<a class="coq-btn" href="' + esc(url) + '" data-coq="go" data-ev="invite-apprendre">Commencer</a>' +
+      '<button class="coq-x" type="button" aria-label="Fermer" data-coq="later" data-ev="invite-fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
   }
   function invite() {
     if (!gate) build();

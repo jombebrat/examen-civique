@@ -254,6 +254,7 @@ h2.sec{ font-family:var(--display); font-weight:700; font-size:20px; margin:28px
 /* Leçon : apprendre, puis quiz */
 .step{ font-size:13.5px; font-weight:800; color:var(--accent); background:var(--accent-weak); border-radius:999px; padding:3px 10px; }
 .step.quiz{ color:#B9600F; background:#FFF0DD; }
+.learn .illus{ display:block; width:100%; max-width:340px; height:auto; aspect-ratio:8/5; margin:0 auto 16px; border-radius:12px; }
 .learn .ans{ border-top:0; padding-top:0; margin-top:14px; }
 .learn .ans .lbl{ font-size:14px; font-weight:700; }
 .feedback{ margin-top:14px; border-radius:12px; padding:12px 14px; }
@@ -860,6 +861,13 @@ function lessonProgress() {
   const done = (S.phase === "learn" ? S.li : learnN) + (S.phase === "quiz" ? S.qi + (S.pick !== null ? 1 : 0) : S.phase === "done" ? S.queue.length : 0);
   return Math.min(1, done / total);
 }
+// Dessin de la question, seulement quand on apprend (jamais pendant le quiz ni l'examen)
+const ILLUS = DATA.illus || {};
+const illusSrc = (k) => ILLUS[k] ? DATA.illusDir + ILLUS[k] + ".webp" : "";
+function illusOf(c) {
+  const nx = S.l && S.l.cards[S.li + 1]; if (nx && illusSrc(nx)) new Image().src = illusSrc(nx);
+  return illusSrc(c.k) ? `<img class="illus" src="${illusSrc(c.k)}" width="960" height="600" alt="">` : "";
+}
 function renderLesson() {
   const l = S.l, where = `Thème ${l.t}, ${lessonTitle(l).toLowerCase()}`;
   if (S.phase === "learn") {
@@ -869,7 +877,7 @@ function renderLesson() {
     $("#stage").innerHTML = `
       <article class="card learn" style="--c:${tcol(c.t)}">
         <div class="meta"><span class="step">Apprendre</span>${speakBtn()}</div>
-        <p class="q">${c.q}</p>
+        ${illusOf(c)}<p class="q">${c.q}</p>
         <div class="ans"><div class="lbl">Réponse</div><div class="a">${c.a}</div>${detail(c)}${enBlock(c, true)}</div>
       </article>
       <button class="btn primary next" data-act="lnext">${last ? "J’ai lu, place au quiz" : "Suivant"}</button>

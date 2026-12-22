@@ -1,0 +1,39 @@
+const BG="#EDF2F6",YE="#FFC72C",IK="#17212E",CO="#F0604D",SK="#6EC1E8",WH="#FFFFFF",GR="#D5DEE7",NT="#27407A";
+Object.assign(CAP,{ff:"B",col:IK,ac:"#E04A37",z:96,w:920});
+const AB="ABCDEFGHIJKLMNOPRSTUV0123456789";
+// palette à clapets
+const tile=(x,y,w,h,ch,q,bgc,col)=>{const z=h*.86,tx=x+w/2,ty=y+h*.8;const T=(dy=0)=>T_(tx,ty,z,ch,col,"B");
+ return P(rc(x,y,w,h,h*.09),bgc,0,h*.05,.13)+(ch==" "?"":T())+(q<1?`<rect x="${x}" y="${y+(q<.5?0:h/2)}" width="${w}" height="${h/2*(q<.5?1-q*2:q*2-1)}" rx="4" fill="${dk(bgc,.12)}"/>`:"")+F(rc(x,y+h/2-1.5,w,3),"#0b1a2a",'opacity=".22"')+F(rc(x-3,y+h/2-h*.07,6,h*.14),GR)+F(rc(x+w-3,y+h/2-h*.07,6,h*.14),GR)};
+const flap=(x,y,w,h,s,t,t0,{bgc=WH,col=IK,gap=6,d=.045,n=5,from=""}={})=>[...s].map((ch,i)=>{const u=(t-t0-i*d)/.07,k=Math.floor(u);let cc=ch,q=1;if(u<0)cc=from[i]??" ";else if(u<n&&ch!=(from[i]??"")){cc=k<n-1?AB[Math.floor(R(i*7+k*3.3+t0)*AB.length)]:ch;q=u-k}return tile(x+i*(w+gap),y,w,h,cc,q,bgc,col)}).join("");
+const row=(y,name,num,t,t0,o={})=>flap(66,y,66,136,name.padEnd(10),t,t0,{gap:6,...o,from:o.f1})+flap(806,y,98,136,num,t,t0+.3,{gap:7,...o,bgc:o.bn||o.bgc||WH,from:o.f2});
+// hublots
+const hub=(x,y,s,h,shade=0,id="h")=>g(x,y,s,P("M0 -430C230 -430 300 -330 300 -140V140C300 330 230 430 0 430S-300 330 -300 140V-140C-300 -330 -230 -430 0 -430Z","#FFFFFF",0,14,.16)+F("M0 -396C205 -396 268 -308 268 -136V136C268 308 205 396 0 396S-268 308 -268 136V-136C-268 -308 -205 -396 0 -396Z",GR)+`<clipPath id="${id}"><path d="M0 -372C186 -372 246 -292 246 -130V130C246 292 186 372 0 372S-246 292 -246 130V-130C-246 -292 -186 -372 0 -372Z"/></clipPath><g clip-path="url(#${id})">${h}${shade>0?F(rc(-260,-380,520,764*shade),"#F8FAFC")+F(rc(-260,-380+764*shade-26,520,26),GR)+F(rc(-60,-380+764*shade-60,120,16,8),"#B9C6D2"):""}</g>`);
+const ciel=a=>F(rc(-260,-380,520,770),a),nuage=(x,y,s,f=WH)=>g(x,y,s,F("M-90 30a34 34 0 0 1 10 -66a52 52 0 0 1 96 -18a44 44 0 0 1 70 84z",f)),etoiles=t=>[...Array(16)].map((_,i)=>F(el(-230+R(i)*460,-340+R(i+40)*380,2.5+2.5*Math.abs(S(t*2+i))),"#FFF3C4")).join("");
+const lune=(x,y)=>g(x,y,1,F("M34 -62A72 72 0 1 0 34 62A56 56 0 1 1 34 -62Z","#FFE9A6")),soleil=(x,y,r,t,f=YE)=>F(el(x,y,r+22+S(t*3)*5),f,'opacity=".3"')+F(el(x,y,r),f);
+const palm=(x,y,s,t,f="#1E6E5C")=>g(x,y,s,K("M0 0Q-26 -150 20 -290",f=="#1E6E5C"?"#8A5B36":f,22)+[-160,-120,-65,-15,30].map((a,i)=>g(20,-290,1,F("M0 0Q90 -60 190 10Q90 -10 0 0Z",f),a+S(t*1.6+i)*3)).join(""));
+const VUE={
+paris:t=>ciel("#A9DBF2")+soleil(0,-240,62,t)+nuage(-120+S(t*.5)*14,-130,.9)+nuage(150-S(t*.5)*14,-60,.7)+F(rc(-260,280,520,120),"#8CC7A1")+F("M-12 -150H12L26 40Q44 190 112 300H64Q0 180 -64 300H-112Q-44 190 -26 40Z","#5D6B7A")+F(rc(-46,40,92,16),IK)+F(rc(-72,150,144,18),IK)+F(rc(-3,-190,6,50),IK),
+mart:t=>ciel("#FFE0B8")+soleil(0,60-p(t,A(5)-.3,1.6)*70,110,t,"#FF9F5A")+F(rc(-260,90,520,300),"#4FB3C4")+F(rc(-260,270,520,130),"#F4E3C2")+g(20,250,1.35,P("M-90 -90H70V0Q70 60 10 60H-30Q-90 60 -90 0Z",WH)+K("M70 -64Q124 -60 116 -20Q108 14 68 10",WH,18)+F(el(-10,-90,80,14),"#5A3524")+P("M-120 64H100Q90 84 60 84H-80Q-110 84 -120 64Z",GR)+[-40,0,40].map((x,i)=>K(`M${x-10} -120q-22 -30 0 -56t0 -50`,"#FFFFFF",9,`opacity="${.5+.4*S(t*3+i)}"`)).join("")),
+reu:t=>ciel("#8FD6F0")+soleil(140,-240,60,t)+F(rc(-260,20,520,150),"#2FA9B8")+F("M-260 130Q0 90 260 140V400H-260Z","#F7DFA8")+palm(-190,250,1,t)+g(70,250,1.05,K("M0 60L-20 -210","#FFFFFF",12)+[0,1,2,3].map(i=>F(`M-20 -230L${-190+i*85} -110Q${-147+i*85} -140 ${-105+i*85} -110Z`,i%2?WH:CO)).join("")+P(rc(-120,46,240,34,12),YE)),
+nou:t=>ciel(NT)+etoiles(t)+lune(120,-230)+F("M-260 90Q-120 10 20 70T260 50V400H-260Z","#1D315F")+g(0,200,1.05,P(rc(-210,-10,420,120,20),"#F6EEDF")+P(rc(-210,-100,30,240,12),"#A9764A")+P(rc(180,-30,30,170,12),"#A9764A")+P(rc(-168,-54,130,70,30),WH)+P(el(-96,-34,44),"#E2AB82",0,0)+F("M-138 -46Q-130 -90 -90 -84Q-54 -80 -54 -40Q-90 -64 -138 -46Z","#3A2418")+K("M-104 -30h18","#3A2418",5)+P("M-60 10Q40 -70 180 -10V60H-60Z",CO))+[0,1,2].map(i=>{const q=(t*.5+i/3)%1;return op(S(q*PI),T_(-60+q*110,90-q*170,50+q*50,"Z","#FFF3C4","B"))}).join(""),
+tah:t=>ciel("#1F3468")+etoiles(t+3)+lune(-130,-250)+F(rc(-260,120,520,290),"#2A5C93")+[0,1,2,3].map(i=>K(`M${-60+i*8-S(t*2+i)*16} ${160+i*46}h${90-i*8}`,"#FFE9A6",7,'opacity=".6"')).join("")+F("M20 330Q140 230 270 280V400H-60Z","#13234A")+palm(150,300,1.1,t,"#13234A")};
+const NM=[["PARIS","12:00","paris"],["MARTINIQUE","07:00","mart"],["LA RÉUNION","15:00","reu"],["NOUMÉA","22:00","nou"],["TAHITI","01:00","tah"]];
+const vol=t=>{let n=0;for(let i=0;i<5;i++)if(t>=A(4+i)-.32)n=i;const a=A(4+n)-.32,k=p(t,a,.5),pv=NM[Math.max(0,n-1)],q=NM[n];const sh=n?(k<.4?k/.4:1-io((k-.4)/.6)):0,sc=n&&k<.4?pv:q;
+ const cn=s=>{const L=10,pd=Math.floor((L-s.length)/2);return (" ".repeat(pd)+s).padEnd(L)};
+ return `<g transform="translate(0 -52)">`+hub(540,625,.86,VUE[sc[2]](t),sh)+flap(67,1030,86,118,cn(q[0]),t,a+.05,{gap:9.5,from:n?cn(pv[0]):"",n:4,d:.025,bgc:YE})+g(0,0,1,flap(298,1166,92,110,q[1],t,a+.1,{gap:6,from:n?pv[1]:"",n:4,d:.03}))+'</g>'};
+const feu=(x,y,r,u,col)=>u<=0||u>=1?"":[...Array(12)].map((_,i)=>{const a=i/12*2*PI,q=o(u);return K(`M${x+Co(a)*r*q*.55} ${y+S(a)*r*q*.55+u*u*20}L${x+Co(a)*r*q} ${y+S(a)*r*q+u*u*26}`,i%3?col:"#FFFFFF",(r>140?22:16)*(1-u)+4,`opacity="${1-u**3}"`)}).join("");
+const PK=Object.keys(PT);
+const carte=(t,t0,y=0)=>`<g transform="translate(132 ${y+130}) scale(.86)">`+F(LAND,"#C6D3DE")+PK.map((k,i)=>{const [x,yy]=PT[k],q=back(p(t,t0+i*.085,.35)),pu=(t*.8+i*.13)%1;return q?F(el(x,yy,20+pu*34),i?YE:CO,`opacity="${.45*(1-pu)}"`)+P(el(x,yy,q*(i?19:24)),i?YE:CO,0,4,.25)+F(el(x,yy,q*7),WH):""}).join("")+"</g>";
+const SC=[
+[0,t=>{const fr=t>=A(3)-.1,sh=(i)=>t>A(i)+.5&&t<A(i)+.9?S(t*60)*7:0;const X=(y,a)=>D(`M52 ${y+70}H1028`,CO,13,o(p(t,a,.35)));
+ const k=fr?back(p(t,A(3)-.1,.4)):0;let top;if(!fr){const z="??????????";top=flap(66,470,66,136,[...z].map((_,i)=>R(i+Math.floor(t*9))>.45?AB[Math.floor(R(i*3+Math.floor(t*9)*7)*AB.length)]:"?").join(""),9,0,{gap:6})+flap(806,470,98,136,"??",9,0,{gap:7})}else top=g(540,541,1+.05*S(k*PI),g(-540,-541,1,row(470,"FRANCE","12",t,A(3)-.1,{bgc:YE,n:6})));
+ return `<rect x="36" y="300" width="1008" height="840" rx="40" fill="#DCE5ED"/>`+F(rc(70,336,60,60,14),YE)+K("M88 366h24M104 354l12 12l-12 12",IK,7)+T_(152,386,60,"PAYS","#5B6C7D","B","start")+T_(1008,386,60,"FUSEAUX","#5B6C7D","B","end")+top+
+ g(sh(1),0,1,row(690,"RUSSIE","11",t,A(1)-.1,{bgc:WH})+X(690,W(1,.55)))+g(sh(2),0,1,row(910,"ÉTATS-UNIS","11",t,A(2)-.1)+X(910,W(2,.6)))}],
+[A(4)-.32,vol,.35],
+[A(9)-.3,t=>{const a=A(9)+.1,st=.19;const n=Math.floor(c((t-a)/st+1,0,12));return [...Array(12)].map((_,i)=>{const x=210+(i%4)*220,y=420+Math.floor(i/4)*262,u=(t-a-i*st),on=u>0;return hub(x,y,.29*(1+(on?.12*S(p(u,0,.3)*PI):0)),ciel(on?NT:"#A9C4D8")+(on?feu(0,-60,250,(u%1.1)/1.1,[YE,CO,SK][i%3])+feu(-90,120,150,((u+.5)%1.3)/1.3,[CO,SK,YE][i%3]):""),0,"n"+i)}).join("")+flap(430,1096,104,150,String(n).padStart(2,"0"),9,0,{gap:12,bgc:YE})}],
+[A(10)-.3,t=>carte(t,A(10)-.1,-40)],
+[A(12)-1.3-(A(12)-A(11))*0,t=>{return carte(t,-9,-40)}],
+];
+SC[4]=[A(11)-.25,t=>{const k=back(p(t,A(11)-.1,.45)),an=back(p(t,A(12)-.05,.4));return g(540,L(1500,690,k),1,P(rc(-440,-330,880,660,36),WH,0,14,.14)+F("M-440 -180V-294q0 -36 36 -36h808q36 0 36 36v114z",YE)+T_(-396,-226,84,"CARTE D’EMBARQUEMENT",IK,"B","start",'textLength="620" lengthAdjust="spacingAndGlyphs"')+g(350,-256,1,F("M-52 8L52 -30Q66 -34 62 -22L-10 30L-20 60L-34 58L-36 34L-58 22Z",IK))+T_(-396,-110,46,"DE","#8696A6","B","start")+T_(-396,0,116,"MÉTROPOLE",IK,"B","start")+T_(-396,86,46,"VERS","#8696A6","B","start")+(an?g(-396,196,[an,an],T_(0,0,116,"OUTRE-MER",CO,"B","start")):T_(-396,196,116,"?","#B5C2CE","B","start"))+K("M210 -150V300","#CBD6E0",6,'stroke-dasharray="2 22"')+[...Array(17)].map((_,i)=>F(rc(262+i*8.4,-110,R(i)>.5?6:3,340),IK)).join("")+F(el(210,-180,24),BG)+F(el(210,330,24),BG),S(t*1.6)*1.2-1.5)}];
+SC[2][2]=.35;
+run(SC,{bg:F(rc(0,0,1080,1920),BG)});

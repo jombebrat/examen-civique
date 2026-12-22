@@ -172,6 +172,7 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).repl
   <nav class="nav" aria-label="Navigation principale">
     <a class="hide-sm" href="${href("/questions/")}" data-ev="entete-questions">Questions</a>
     <a class="hide-sm" href="${href("/guide/")}" data-ev="entete-guides">Guides</a>
+    <a class="hide-sm" href="${href("/videos/")}" data-ev="entete-videos">Vidéos</a>
     <a class="btn small hide-sm" href="${href("/examen-civique-pdf/")}" data-ev="entete-pdf">PDF</a>
     <a class="btn primary small" href="${href("/reviser/")}" data-ev="entete-apprendre">Apprendre</a>
     <details class="menu show-sm"><summary class="btn small" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
@@ -180,6 +181,7 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).repl
         <a href="${href("/examen-civique-pdf/")}" data-ev="menu-pdf">Livrets PDF gratuits</a>
         <a href="${href("/examen-blanc/")}" data-ev="menu-examen-blanc">Examen blanc</a>
         <a href="${href("/preparer-examen-civique-en-7-jours/")}" data-ev="menu-plan">Plan en 7 jours</a>
+        <a href="${href("/videos/")}" data-ev="menu-videos">Vidéos</a>
         <a href="${href("/guide/")}" data-ev="menu-guides">Guides pratiques</a>
       </div>
     </details>
@@ -205,6 +207,7 @@ ${body}
       <a href="${href("/examen-civique-pdf/")}">Livrets PDF</a>
       <a href="${href(EX40_PATH)}">Sujets PDF de 40 questions</a>
       <a href="${href("/fiches/")}">Fiches de révision</a>
+      <a href="${href("/videos/")}">Vidéos</a>
       <a href="${href("/installer-application/")}">Application</a></div>
     <div><h3>Comprendre</h3>
       <a href="${href("/guide/deroulement-examen-civique/")}">Déroulement de l’examen</a>
@@ -238,37 +241,43 @@ ${pwaScripts()}
 const LIST_COLOR = { nat: "var(--t1)", cr: "var(--red)", csp: "var(--t2)" };
 const listCards = (current = "") => `<div class="lists">${LISTS.map((l) => `<a class="list-card${l.code === current ? " on" : ""}" href="${href(l.path)}" style="--lc:${LIST_COLOR[l.code]}"><span class="lk">Liste officielle</span><b>${esc(l.nom)}</b><span class="num">${l.count}<small> questions</small></span><small>${esc(l.sous)}</small><span class="go">${l.code === current ? "Vous êtes ici" : "Voir les questions"}</span></a>`).join("")}</div>`;
 
+/* ---------- Illustrations et vidéos (data/illustrations.json, data/videos.json) ---------- */
+const ILLUS = JSON.parse(readFileSync(join(ROOT, "data/illustrations.json"), "utf8"));
+const VIDEOS = JSON.parse(readFileSync(join(ROOT, "data/videos.json"), "utf8"));
+const ILLUS_Q = new Map(Object.entries(ILLUS).flatMap(([n, x]) => (x.questions || []).map((id) => [id, n])));
+const ILLUS_P = new Map(Object.entries(ILLUS).flatMap(([n, x]) => (x.principes || []).map((p) => [p, n])));
+const ILLUS_T = { 1: "marianne", 2: "assemblee", 3: "justice", 4: "notre-dame", 5: "famille" };
+const illus = (n, cls = "illus", eager = false, alt = null) => `<img class="${cls}" src="${href(`/assets/illustrations/${n}.webp`)}" width="960" height="600" alt="${esc(alt ?? ILLUS[n].alt)}"${eager ? "" : ' loading="lazy"'} decoding="async">`;
+const VIDEO_Q = new Map(VIDEOS.flatMap((v) => v.questions.map((id) => [id, v])));
+const videoTag = (v) => `<div class="clip-w"><video class="clip" controls preload="none" poster="${href(`/assets/videos/${v.slug}.webp`)}" width="540" height="960" aria-label="${esc(v.titre)}" data-clip="${v.slug}"><source src="${href(`/assets/videos/${v.slug}.mp4`)}" type="video/mp4"></video></div>`;
+const videoLd = (v) => ({ "@context": "https://schema.org", "@type": "VideoObject", name: v.titre, description: v.description, thumbnailUrl: [abs(`/assets/videos/${v.slug}.webp`)], uploadDate: `${v.date}T08:00:00+01:00`, duration: `PT${v.duree}S`, contentUrl: abs(`/assets/videos/${v.slug}.mp4`), inLanguage: "fr" });
+
 /* ---------- Accueil ---------- */
 function home() {
   const rows = themes.map((t) => {
     const qs = byTheme(t.id);
-    const ex = qs.slice(0, 2).map((q) => `<span>${typo(q.question)}</span>`).join("");
-    return `<a class="theme-row" href="${href(tPath(t))}" style="--c:var(--t${t.id})"><span class="num">0${t.id}</span>
-      <span><span class="tt">${typo(t.titre)}</span><span class="ex">${ex}</span></span><span class="ct">${qs.length}\u00a0questions</span></a>`;
+    return `<a class="theme-card" href="${href(tPath(t))}" style="--c:var(--t${t.id})">${illus(ILLUS_T[t.id], "", false, "")}<span><b>${typo(t.titre)}</b><small>${qs.length}\u00a0questions</small></span></a>`;
   }).join("\n");
   const faq = [
     ["Comment se passe l’examen civique ?", "C’est un QCM de 40 questions, à faire en 45 minutes au maximum sur tablette ou ordinateur, dans un centre agréé. Il comprend 28 questions de connaissance, tirées de la liste officielle de votre démarche, et 12 mises en situation. Chaque question propose 4 réponses, dont une seule est juste."],
     ["Quel score faut-il pour réussir ?", "Il faut au moins 32 bonnes réponses sur 40, soit 80 %. Une absence de réponse compte comme une erreur : répondez à toutes les questions."],
-    ["Quelle liste de questions dois-je réviser ?", `Celle de votre démarche : naturalisation (${LIST.nat.count} questions), carte de résident (${LIST.cr.count} questions) ou carte de séjour pluriannuelle (${LIST.csp.count} questions). Beaucoup de questions sont communes aux trois listes. Sur la page « Réviser », choisissez votre liste : les cartes, les quiz et les examens blancs s’adaptent.`],
     ["D’où viennent les questions et les réponses ?", "Les questions sont celles des listes officielles publiées par le ministère de l’Intérieur. Les réponses sont rédigées par Coq Civique, notamment d’après le Livret du citoyen (édition mai 2026) et les textes officiels ; chaque page indique sa source et permet de signaler une erreur."],
     ["Est-ce vraiment gratuit ?", "Oui : leçons, QCM, examens blancs, livrets PDF et sujets de 40 questions sont gratuits, sans inscription et sans publicité. Le ministère de l’Intérieur rappelle d’ailleurs que la préparation à l’examen civique peut se faire gratuitement, et que les sites qui font payer l’accès à des contenus ne sont pas gérés par le ministère."],
     ["Ce site est-il officiel ?", "Non. C’est un site indépendant et gratuit de révision, sans lien avec le ministère de l’Intérieur. L’inscription à l’examen se fait auprès d’un centre agréé."],
-    ["Comment fonctionne l’apprentissage ?", "Comme une application de langue : chaque thème est découpé en leçons de 5 minutes. Vous lisez d’abord les réponses, puis un petit quiz vérifie que vous les avez retenues ; les erreurs reviennent jusqu’à ce qu’elles soient sues. Un objectif du jour et votre série de jours vous aident à garder le rythme."],
     ["Faut-il créer un compte ?", "Non. Vous pouvez commencer à apprendre tout de suite. Pour ne rien perdre et retrouver votre progression sur votre téléphone comme sur votre ordinateur, indiquez simplement votre adresse email, sans mot de passe : ce que vous avez déjà appris est conservé. Les livrets PDF se téléchargent sans email."],
   ];
-  const days = [["Principes et valeurs de la République", "/reviser/?theme=1"], ["Système institutionnel et politique", "/reviser/?theme=2"], ["Droits et devoirs", "/reviser/?theme=3"], ["Histoire, géographie et culture", "/reviser/?theme=4"], ["Vivre dans la société française", "/reviser/?theme=5"], ["Examens blancs et questions manquées", "/reviser/"], ["Dernier examen blanc et mises en situation", "/guide/mises-en-situation-examen-civique/"]];
   // Quiz de l'accueil : 5 questions tirées d'une petite sélection (connaissance + mises en situation), sans charger l'application
   const HQ_IDS = ["1-17", "1-13", "2-21", "2-12", "4-11", "4-83", "5-9", "1-35", "3-21", "2-16", "4-30", "5-33", "2-49", "1-14", "4-65"];
   const HQ_SITS = ["s1-1", "s3-6", "s5-12"];
   const sitById = new Map(situations.map((x) => [x.id, x]));
   const HQ = [
     ...HQ_IDS.map((id) => { const q = qById.get(id); return { k: id, q: plain(q.question), c: plain(q.qcm.bonne), w: q.qcm.mauvaises.map(plain), d: plain([q.reponse, q.explication].filter(Boolean).join(" ")), u: href(qPath(q)) }; }),
-    ...HQ_SITS.map((id) => { const x = sitById.get(id); return { k: id, s: plain(x.situation), q: plain(x.question), c: plain(x.qcm.bonne), w: x.qcm.mauvaises.map(plain), d: plain(x.explication), u: href(`/mises-en-situation/#${x.id}`) }; }),
+    ...HQ_SITS.map((id) => { const x = sitById.get(id); return { k: id, s: plain(x.situation), q: plain(x.question), c: plain(x.qcm.bonne), w: x.qcm.mauvaises.map(plain), d: plain(x.explication), u: href(sitPath(x)) }; }),
   ];
   const hqFirst = (() => { const x = HQ[0]; return `<p class="hq-q">${esc(x.q)}</p><div class="hq-opts">${[x.c, ...x.w].map((o) => `<button type="button" class="hq-o">${esc(o)}</button>`).join("")}</div>`; })();
   const CHECK = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
   const body = `
-<section class="band band-hero" data-invite-after data-invite-title="${esc(typo("Envie d’aller plus loin ?"))}">
+<section class="band band-hero" data-invite-after>
   <div class="hero hero-m">
     <div class="hero-text">
       <h1>${typo("Apprenez l’examen civique, 5 minutes par jour")}</h1>
@@ -296,17 +305,39 @@ function home() {
 
 <section class="band alt" id="listes">
   <div class="shead"><h2>Choisissez votre liste</h2>
-  <p>${typo("Coq Civique couvre les trois démarches : naturalisation, carte de résident et carte de séjour pluriannuelle. Les 28 questions de connaissance de l’examen sont tirées de la liste officielle de votre démarche. Beaucoup de questions sont communes aux trois listes.")}</p></div>
+  <p>${typo("Les questions de l’examen sont tirées de la liste officielle de votre démarche.")}</p></div>
   ${listCards()}
 </section>
 
-<section class="band">
+<section class="band" id="themes">
+  <div class="shead"><h2>Les 5 thèmes de l’examen</h2>
+  <p>${typo("Les trois listes suivent les mêmes thèmes.")}</p></div>
+  <div class="theme-cards">${rows}</div>
+</section>
+
+<section class="band alt" id="videos">
+  <div class="shead"><h2>L’histoire de France en vidéo</h2>
+  <p>${typo("Moins d’une minute pour comprendre une question, et ne plus l’oublier.")}</p></div>
+  <div class="clips-row">${VIDEOS.slice(0, 6).map((v) => `<a class="clip-card" href="${href(`/videos/#${v.slug}`)}"><img src="${href(`/assets/videos/${v.slug}.webp`)}" width="540" height="960" alt="" loading="lazy" decoding="async"><b>${typo(v.titre)}</b></a>`).join("")}</div>
+  <p class="more"><a class="btn" href="${href("/videos/")}" data-ev="accueil-videos">Voir les ${VIDEOS.length} vidéos</a></p>
+</section>
+
+<section class="band" id="methode">
+  <div class="shead"><h2>On apprend, puis on vérifie</h2></div>
+  <div class="modes modes-3">
+    <div>${illus("ecole", "", false, "")}<h3>Des leçons de 5 minutes</h3><p>${typo("Environ 8 questions par leçon, avec la réponse et une explication simple.")}</p></div>
+    <div>${illus("telephone", "", false, "")}<h3>Un quiz pour retenir</h3><p>${typo("Une erreur ? La question revient à la fin, puis dans vos révisions.")}</p></div>
+    <div>${illus("urne", "", false, "")}<h3>L’examen blanc</h3><p>${typo("28 questions de votre liste et 12 mises en situation, en 45 minutes.")}</p></div>
+  </div>
+  <div class="more ctas"><a class="btn primary big" href="${href("/reviser/")}" data-ev="accueil-cta-methode">Commencer à apprendre</a><p class="alt-links"><a href="${href("/preparer-examen-civique-en-7-jours/")}">Mon plan en 7 jours</a><a href="${href("/mises-en-situation/")}">${situations.length} mises en situation</a><a href="${href("/examen-blanc/")}">L’examen blanc</a></p></div>
+</section>
+
+<section class="band alt">
   <div class="story">
     ${mascotImg("story-img")}
     <div>
       <h2>Pourquoi j’ai créé Coq Civique</h2>
-      <p>Je m’appelle Jovan. Comme vous, je dois passer l’examen civique. Quand j’ai ouvert la liste officielle, j’ai trouvé des centaines de questions… et aucune réponse. Je voulais être prêt en 7 jours, et aider mes proches qui devaient le passer eux aussi.</p>
-      <p>Alors j’ai rédigé une réponse claire pour chaque question, puis j’ai construit l’outil dont nous avions besoin. Le voici, gratuit, pour vous aussi.</p>
+      <p>${typo("Je m’appelle Jovan. Comme vous, je dois passer l’examen civique. Dans la liste officielle, j’ai trouvé des centaines de questions… et aucune réponse. Alors j’ai rédigé une réponse claire pour chacune, et j’ai construit l’outil dont mes proches et moi avions besoin. Le voici, gratuit, pour vous aussi.")}</p>
       <p class="sign">Jovan, créateur de ${esc(NAME)}</p>
       <a class="btn" href="${href("/a-propos/")}">Lire l’histoire</a>
     </div>
@@ -315,31 +346,9 @@ function home() {
   <p class="tnote">Témoignages publiés avec l’accord de leurs auteurs, après vérification.</p></div>
 </section>
 
-<section class="band alt" id="methode">
-  <div class="shead"><h2>Prêt en 7 jours</h2>
-  <p>Un thème par jour pendant cinq jours, puis deux jours en conditions réelles. Comptez 45 minutes à une heure par jour.</p></div>
-  <ol class="plan7">${days.map(([t, u], i) => `<li><a href="${href(u)}"><span class="d">Jour ${i + 1}</span><span class="t">${typo(t)}</span></a></li>`).join("")}</ol>
-  <div class="method-sub"><h3>On apprend, puis on vérifie</h3><p>${typo("Des leçons courtes, un quiz après chaque leçon et des examens blancs. Comme pour apprendre une langue, les questions que vous ne savez pas encore reviennent plus souvent.")}</p></div>
-  <div class="modes">
-    <div><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2"/><path d="M8 8h6M8 11h4"/></svg></span><h3>1. Des leçons de 5 minutes</h3><p>${typo("Chaque thème est découpé en petites leçons d’environ 8 questions. Vous lisez les réponses, avec une explication simple.")}</p></div>
-    <div><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="5" cy="18" r="1.6"/><path d="M10 6h10M10 12h10M10 18h10"/></svg></span><h3>2. Un quiz pour retenir</h3><p>${typo("Après chaque leçon, un QCM comme le jour de l’examen. Une erreur ? La question revient à la fin, puis dans vos révisions.")}</p></div>
-    <div><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><h3>3. L’examen blanc</h3><p>Au format officiel : 28 questions de votre liste et 12 mises en situation, en 45 minutes. Votre score et les questions à retravailler. <a href="${href("/examen-blanc/")}">En savoir plus</a></p></div>
-    <div><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/><path d="M9 9h6M9 12h4"/></svg></span><h3>4. Les mises en situation</h3><p>${situations.length} cas de la vie quotidienne pour s’entraîner aux 12 questions non publiées de l’examen. <a href="${href("/mises-en-situation/")}">Voir les exemples</a></p></div>
-  </div>
-  <div class="more ctas"><a class="btn primary big" href="${href("/reviser/")}" data-ev="accueil-cta-methode">Commencer à apprendre</a><p class="alt-links"><a href="${href("/preparer-examen-civique-en-7-jours/")}">Voir le plan jour par jour</a></p></div>
-</section>
-
-<section class="band">
-  <div class="shead"><h2>Les 5 thèmes de l’examen</h2>
-  <p>Les trois listes suivent les mêmes thèmes. Exemples tirés de la liste « naturalisation ».</p></div>
-  <div class="themes">${rows}</div>
-</section>
-
-
-
 <section class="band" id="pdf">
   <div class="shead"><h2>Les livrets de révision en PDF</h2>
-  <p>${typo("Toutes les questions de votre liste et leurs réponses, au format A4 : l’essentiel de chaque thème, une colonne réponse à cacher pour s’interroger, et une fiche mémo pour la veille de l’examen. Gratuit, sans inscription.")}</p></div>
+  <p>${typo("Toutes les questions de votre liste et leurs réponses, à imprimer. Gratuit, sans inscription.")}</p></div>
   <div class="livrets">${LIVRETS.map((l) => `<div class="livret"><img src="${href(l.cover)}" alt="Couverture du livret ${esc(LIST[l.code].nom)}" width="331" height="468" loading="lazy"><div><b>${esc(LIST[l.code].nom)}</b><span>${l.questions} questions, ${l.pages} pages</span><a class="btn primary" href="${href(l.url)}" data-pdf-link download>Télécharger le PDF</a></div></div>`).join("")}</div>
   <p class="more alt-links"><a href="${href(EX40_PATH)}">${typo("Un sujet de 40 questions comme à l’examen, en PDF")}</a><a href="${href("/examen-civique-pdf/")}">${typo("Le contenu des livrets et les documents officiels")}</a></p>
 </section>
@@ -350,12 +359,8 @@ function home() {
   <ul class="guides">${[
     ["/guide/deroulement-examen-civique/", "Comment se passe l’examen", "Format, durée, score à obtenir et attestation."],
     ["/guide/qui-doit-passer-examen-civique/", "Qui doit le passer ?", "Carte de séjour pluriannuelle, carte de résident, naturalisation et dispenses."],
-    ["/guide/inscription-examen-civique/", "Où passer l’examen ?", "Les centres agréés et les étapes de l’inscription."],
     ["/guide/prix-examen-civique/", "Combien coûte l’examen ?", "Pas de tarif national : des exemples réels de prix."],
-    ["/guide/resultat-examen-civique/", "Le résultat en combien de jours ?", "Délai, attestation de réussite et que faire en cas d’échec."],
     ["/guide/niveau-de-francais-titre-de-sejour-naturalisation/", "Niveau de français exigé", "A2, B1 ou B2 selon votre démarche, et comment le prouver."],
-    ["/livret-du-citoyen/", "Le Livret du citoyen", "Le sommaire du livret officiel et les questions de l’examen par chapitre."],
-    ["/guide/entretien-naturalisation/", "L’entretien de naturalisation", "Comment se passe l’entretien en préfecture et comment s’y préparer."],
   ].map(([u, t, d]) => `<li><a href="${href(u)}"><b>${typo(t)}</b><span>${typo(d)}</span></a></li>`).join("")}</ul>
   <p class="more"><a class="btn" href="${href("/guide/")}">Tous les guides</a></p>
 </section>
@@ -365,13 +370,9 @@ function home() {
   <div class="faq-list">
 ${faq.map(([q, a]) => `<details><summary>${typo(q)}</summary><p>${typo(a)}</p></details>`).join("\n")}
   </div>
+  <div class="more ctas"><a class="btn primary big" href="${href("/reviser/")}" data-ev="accueil-cta-fin">Commencer à apprendre</a></div>
 </section>
-
-<section class="band alt end-cta">
-  <h2>${typo("Prêt à commencer ?")}</h2>
-  <p>${typo("Une première leçon de 5 minutes, gratuite et sans inscription. Vos progrès sont enregistrés sur votre appareil.")}</p>
-  <a class="btn primary big" href="${href("/reviser/")}" data-ev="accueil-cta-fin">Commencer à apprendre</a>
-</section>`;
+`;
   const ld = [
     { "@context": "https://schema.org", "@type": "WebSite", name: NAME, alternateName: ["CoqCivique", "coqcivique.com"], url: abs("/"), inLanguage: "fr" },
     { "@context": "https://schema.org", "@type": "Organization", name: NAME, url: abs("/"), logo: abs("/assets/icon-512.png"), founder: { "@type": "Person", name: "Jovan Pavlovic" } },
@@ -450,6 +451,7 @@ function themePage(t) {
     body: `${crumbs(items)}
 <div class="qhead"><h1>${typo(t.titre)}</h1>
 <p class="meta-line">Thème ${t.id}, ${qs.length}\u00a0questions</p></div>
+${illus(ILLUS_T[t.id], "illus illus-page", true)}
 <div class="essentiel"><h2>L’essentiel à retenir</h2><ul>${t.essentiel.map((e) => `<li>${typo(e)}</li>`).join("")}</ul></div>
 <section class="block"><h2>Les ${qs.length} questions et leurs réponses</h2><ol class="qlist">${list}</ol></section>
 <div class="cta"><p>Entraînez-vous sur ce thème avec des cartes et un QCM.</p><a class="btn primary" href="${href(`/reviser/?liste=nat&theme=${t.id}`)}">QCM du thème ${t.id}</a></div>
@@ -505,18 +507,20 @@ function questionPage(q, i) {
   const enHelp = en ? `<details class="en-help" lang="en"><summary><b>EN</b>In English</summary><p>${esc(en[0])}</p><p><b>Answer:</b> ${esc(en[1])}</p>${en[2] ? `<p class="end">${esc(en[2])}</p>` : ""}</details>` : "";
   write(qPath(q), layout({
     title: fit(plain(q.question), " | QCM examen civique", " – examen civique"),
-    description: desc, path: qPath(q), canonical: qPath(canonicalQ), theme: t.id, jsonld: [breadcrumbLd(items), qFaqLd(q)],
+    description: desc, path: qPath(q), canonical: qPath(canonicalQ), theme: t.id, jsonld: [breadcrumbLd(items), qFaqLd(q), ...(VIDEO_Q.has(q.id) ? [videoLd(VIDEO_Q.get(q.id))] : [])],
     body: `${crumbs(items)}
 <article>
   <div class="qhead"><h1>${typo(q.question)}</h1>
   <p class="meta-line">Thème ${t.id}, ${typo(t.titre_court)}</p>
   <div class="lbadges"><span>Listes officielles :</span>${badges}</div></div>
-  <div class="answer">
-    <div class="lbl">Réponse</div>
+  <div class="answer${ILLUS_Q.has(q.id) ? " with-illus" : ""}">
+    ${ILLUS_Q.has(q.id) ? illus(ILLUS_Q.get(q.id), "illus", true) : ""}
+    <div class="answer-t"><div class="lbl">Réponse</div>
     <p class="a">${typo(q.reponse)}</p>
     ${det ? `<p class="d">${det}</p>` : ""}
-    <p class="src">${src.join("<br>")}</p>
+    <p class="src">${src.join("<br>")}</p></div>
   </div>
+  ${VIDEO_Q.has(q.id) ? (({ titre, description, duree }, v) => `<section class="clip-q" aria-labelledby="clip-${q.id}">${videoTag(v)}<div><h2 id="clip-${q.id}">${typo(titre)}</h2><p>${typo(description)}</p><p class="clip-m">${typo(`Vidéo de ${duree} secondes, sous-titrée.`)} <a href="${href("/videos/")}">Toutes les vidéos</a></p></div></section>`)(VIDEO_Q.get(q.id), VIDEO_Q.get(q.id)) : ""}
   ${qcm}
   ${enHelp}
   ${ficheOf(q.id) ? `<div class="note"><p>${typo("Pour aller plus loin :")} <a href="${href(`/fiches/${ficheOf(q.id).slug}/`)}">${typo(ficheOf(q.id).meta.h1)}</a></p></div>` : ""}
@@ -898,30 +902,36 @@ const sitFaqLd = (x) => ({
 });
 
 // Une page par exercice : la réponse n’est donnée que là (pas de doublon avec le sommaire)
+const sitRow = (y) => `<li id="${y.id}"><a href="${href(sitPath(y))}">${ILLUS_P.has(y.principe) ? illus(ILLUS_P.get(y.principe), "", false, "") : `<i></i>`}<span><b>${typo(y.principe)}</b><small>${typo(shortSit(y.situation))}</small></span></a></li>`;
 function sitItemPages() {
   situations.forEach((x, i) => {
     const path = sitPath(x);
     const t = themeById[x.theme];
     const prev = situations[i - 1], next = situations[i + 1];
-    const same = situations.filter((y) => y.theme === x.theme && y.id !== x.id).slice(0, 6);
+    const inT = situations.filter((y) => y.theme === x.theme), atT = inT.indexOf(x);
+    const same = Array.from({ length: Math.min(6, inT.length - 1) }, (_, k) => inT[(atT + k + 1) % inT.length]);
+    const pic = ILLUS_P.get(x.principe);
     const items = [["Accueil", "/"], ["Mises en situation", "/mises-en-situation/"], [x.principe, path]];
     write(path, layout({
       title: fit(`Mise en situation : ${x.principe}`, " | Examen civique", " – examen civique"),
       description: descWith(plain(x.explication), [" Exercice corrigé de l’examen civique, gratuit.", " Exercice corrigé, gratuit."]),
       path, jsonld: [breadcrumbLd(items), sitFaqLd(x)], theme: t.id,
       body: `${crumbs(items)}
-<article class="sit-item">
-<div class="sit-meta">${esc(x.principe)}, thème ${t.id}, ${typo(t.titre_court)}</div>
+<article class="sit-item" data-sit="${x.id}">
+${pic ? illus(pic, "illus", true, "") : ""}
+<div class="sit-body">
 <h1>${typo(`Mise en situation : ${x.principe}`)}</h1>
 <p class="sit-s">${typo(x.situation)}</p>
 <p class="sit-q">${typo(x.question)}</p>
-<ol class="sit-opts" type="A">${sitOptions(x).map((o) => `<li>${typo(o)}</li>`).join("")}</ol>
-<details><summary>Voir la réponse</summary><p class="sit-a">${typo(x.qcm.bonne)}</p><p class="sit-d">${typo(x.explication)}</p></details>
+<div class="hq-opts" data-opts>${sitOptions(x).map((o) => `<button type="button" class="hq-o"${o === x.qcm.bonne ? " data-ok" : ""}>${typo(o)}</button>`).join("")}</div>
+<details class="sit-rep"><summary>Voir la réponse</summary><p class="sit-a">${typo(x.qcm.bonne)}</p><p class="sit-d">${typo(x.explication)}</p></details>
+${next ? `<a class="btn primary sit-next" href="${href(sitPath(next))}" hidden>Situation suivante</a>` : ""}
+</div>
 </article>
-<p class="note">${typo("Exercice rédigé par Coq Civique : le ministère ne publie pas ces mises en situation, il ne s’agit donc pas d’une question officielle.")}</p>
-<nav class="sit-nav" aria-label="Exercices voisins">${prev ? `<a href="${href(sitPath(prev))}">← ${esc(prev.principe)}</a>` : "<span></span>"}${next ? `<a href="${href(sitPath(next))}">${esc(next.principe)} →</a>` : "<span></span>"}</nav>
-<h2>Dans le même thème</h2>
-<ul>${same.map((y) => `<li><a href="${href(sitPath(y))}">${esc(y.principe)} : ${esc(shortSit(y.situation))}</a></li>`).join("")}</ul>
+<p class="sit-off">${typo("Exercice rédigé par Coq Civique. Le ministère ne publie pas ces mises en situation : ce n’est pas une question officielle.")}</p>
+<nav class="pager" aria-label="Exercices voisins">${prev ? `<a href="${href(sitPath(prev))}"><span>‹ Précédente</span><b>${typo(prev.principe)}</b></a>` : "<span></span>"}${next ? `<a class="next" href="${href(sitPath(next))}"><span>Suivante ›</span><b>${typo(next.principe)}</b></a>` : "<span></span>"}</nav>
+<section class="block"><h2>Dans le même thème</h2>
+<ul class="sit-list">${same.map(sitRow).join("")}</ul></section>
 <p>${typo("Pour vous entraîner en QCM :")} <a href="${href("/reviser/?theme=sit")}">mises en situation</a>. ${typo("La méthode pour les réussir est expliquée dans")} <a href="${href("/guide/mises-en-situation-examen-civique/")}">notre guide</a>.</p>
 <p class="src">${typo("Mis à jour le")} ${dateFr(UPDATED)}. <a href="${reportLink(`Mise en situation : ${x.principe}`, path)}">Signaler une erreur</a></p>`,
     }));
@@ -936,7 +946,7 @@ function sitPage() {
   const sections = themes.map((t) => {
     const xs = situations.filter((x) => x.theme === t.id);
     return `<section class="block" id="theme-${t.id}" style="--c:var(--t${t.id})"><h2>${typo(t.titre)} <small class="count">${xs.length}\u00a0exercices</small></h2>
-<ul class="sit-list" style="list-style:none;padding:0">${xs.map((x) => `<li id="${x.id}" style="margin:0 0 12px"><a href="${href(sitPath(x))}"><b>${esc(x.principe)}</b> : ${typo(x.situation)}</a></li>`).join("\n")}</ul></section>`;
+<ul class="sit-list">${xs.map(sitRow).join("\n")}</ul></section>`;
   }).join("");
   const itemList = {
     "@context": "https://schema.org", "@type": "ItemList", name: "Mises en situation de l’examen civique",
@@ -957,6 +967,21 @@ function sitPage() {
   }));
 }
 
+/* ---------- Vidéos ---------- */
+function videosPage() {
+  const path = "/videos/";
+  const items = [["Accueil", "/"], ["Vidéos", path]];
+  write(path, layout({
+    title: brand("Examen civique en vidéo : l’histoire en moins d’une minute"),
+    description: `${VIDEOS.length} vidéos courtes et gratuites pour comprendre les questions de l’examen civique : la Joconde, le droit de vote des femmes, La Marseillaise, le coq gaulois…`,
+    path, wide: true, jsonld: [breadcrumbLd(items), ...VIDEOS.map(videoLd)],
+    body: `<div class="videos-page">${crumbs(items)}<h1>L’histoire de France en vidéo</h1>
+<p class="lead">${typo("Chaque vidéo raconte une histoire vraie et répond à une question officielle de l’examen civique.")}</p>
+<div class="clips">${VIDEOS.map((v) => { const q = qById.get(v.questions[0]); return `<article id="${v.slug}" class="clip-item">${videoTag(v)}<h2>${typo(v.titre)}</h2><p>${typo(v.description)}</p><a href="${href(qPath(q))}">${typo(q.question)}</a></article>`; }).join("")}</div>
+<div class="cta"><p>${typo("Prêt à tester vos connaissances ? 5 minutes, gratuit et sans inscription.")}</p><a class="btn primary" href="${href("/reviser/")}" data-ev="videos-apprendre">Commencer à apprendre</a></div></div>`,
+  }));
+}
+
 /* ---------- Application de révision ---------- */
 function appPage() {
   const cards = questions.map((q) => {
@@ -969,7 +994,7 @@ function appPage() {
     };
   });
   const sits = situations.map((x) => ({ i: x.id, t: x.theme, n: x.numero, s: typo(x.situation), q: typo(x.question), c: typo(x.qcm.bonne), w: x.qcm.mauvaises.map(typo), d: typo(x.explication), p: x.principe }));
-  const appData = { site: abs("/"), pdfs: Object.fromEntries(LIVRETS.map((l) => [l.code, { url: href(l.url), pages: l.pages }])), sits, sitUrl: href("/mises-en-situation/"), mascot: href("/assets/mascotte-fin.jpg"), help: { en: `${href("/data/en.json")}?v=${V}`, ar: `${href("/data/ar.json")}?v=${V}` }, themes: themes.map((t) => ({ t: t.id, name: typo(t.titre) })), lists: LISTS.map((l) => ({ code: l.code, nom: l.nom, court: l.court, count: l.count })), cards };
+  const appData = { site: abs("/"), illusDir: href("/assets/illustrations/"), illus: Object.fromEntries(ILLUS_Q), pdfs: Object.fromEntries(LIVRETS.map((l) => [l.code, { url: href(l.url), pages: l.pages }])), sits, sitUrl: href("/mises-en-situation/"), mascot: href("/assets/mascotte-fin.jpg"), help: { en: `${href("/data/en.json")}?v=${V}`, ar: `${href("/data/ar.json")}?v=${V}` }, themes: themes.map((t) => ({ t: t.id, name: typo(t.titre) })), lists: LISTS.map((l) => ({ code: l.code, nom: l.nom, court: l.court, count: l.count })), cards };
   const tpl = readFileSync(join(ROOT, "src/app/app.html"), "utf8");
   const title = brand(`Test civique et QCM civique gratuits`);
   const desc = `Test civique et QCM civique gratuits : leçons de 5 minutes sur les questions officielles de votre liste, quiz après chaque leçon et examens blancs.`;
@@ -1219,6 +1244,7 @@ listPage("csp");
 themes.forEach(themePage);
 questions.forEach(questionPage);
 sitPage();
+videosPage();
 sitItemPages();
 appPage();
 livretPage();
@@ -1263,6 +1289,7 @@ writeFileSync(join(DIST, "llms.txt"), `# Coq Civique
 - Site non officiel. Questions : listes du ministère de l’Intérieur. Réponses et explications : Coq Civique.
 
 ## Autres
+- [Vidéos courtes (${VIDEOS.length})](${abs("/videos/")})
 - [Livret du citoyen](${abs("/livret-du-citoyen/")})
 - [Déroulement de l’examen](${abs("/guide/deroulement-examen-civique/")})
 - [Plan en 7 jours](${abs("/preparer-examen-civique-en-7-jours/")})

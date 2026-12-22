@@ -1,0 +1,149 @@
+[
+ {
+  "slug": "joconde",
+  "titre": "L’homme qui a volé la Joconde",
+  "description": "Le 21 août 1911, un vitrier italien sort du Louvre avec la Joconde sous sa blouse. On accuse même Apollinaire et Picasso.",
+  "duree": 45,
+  "date": "2026-12-22",
+  "questions": [
+   "4-41"
+  ]
+ },
+ {
+  "slug": "droit-de-vote-femmes",
+  "titre": "Marie Curie ne pouvait pas voter",
+  "description": "Marie Curie avait deux prix Nobel, mais pas le droit de vote. Pourquoi les Françaises ont attendu avril 1944.",
+  "duree": 64,
+  "date": "2026-12-22",
+  "questions": [
+   "4-30"
+  ]
+ },
+ {
+  "slug": "coq-gaulois",
+  "titre": "Pourquoi le coq est le symbole de la France",
+  "description": "Un jeu de mots latin et une moquerie : comment le coq est arrivé sur le maillot des Bleus.",
+  "duree": 38,
+  "date": "2026-12-22",
+  "questions": [
+   "1-16",
+   "csp-1-15"
+  ]
+ },
+ {
+  "slug": "fuseaux-horaires",
+  "titre": "Le pays aux douze fuseaux horaires",
+  "description": "Quand il est midi à Paris, il est une heure du matin à Tahiti. Le pays qui a le plus de fuseaux horaires, c’est la France.",
+  "duree": 35,
+  "date": "2026-12-22",
+  "questions": [
+   "4-72"
+  ]
+ },
+ {
+  "slug": "loi-1905",
+  "titre": "Pourquoi la loi de 1905 ?",
+  "description": "En 1905, la France sépare les Églises et l’État. Ce qui se passait avant, et ce que la loi a changé.",
+  "duree": 39,
+  "date": "2026-12-22",
+  "questions": [
+   "1-27",
+   "1-28"
+  ]
+ },
+ {
+  "slug": "notre-dame",
+  "titre": "La cathédrale sauvée par un roman",
+  "description": "Notre-Dame était en ruine. En 1831, Victor Hugo publie un livre, et tout change.",
+  "duree": 42,
+  "date": "2026-12-22",
+  "questions": [
+   "4-36",
+   "cr-4-45"
+  ]
+ },
+ {
+  "slug": "josephine-baker",
+  "titre": "Joséphine Baker, star et espionne",
+  "description": "Les douaniers lui demandaient un autographe. Elle transportait des messages secrets pour la Résistance.",
+  "duree": 44,
+  "date": "2026-12-22",
+  "questions": [
+   "csp-4-41"
+  ]
+ },
+ {
+  "slug": "tour-eiffel",
+  "titre": "La tour Eiffel devait être démontée",
+  "description": "Construite pour l’Exposition universelle de 1889, elle devait disparaître au bout de vingt ans.",
+  "duree": 44,
+  "date": "2026-12-22",
+  "questions": [
+   "4-48",
+   "csp-4-46"
+  ]
+ },
+ {
+  "slug": "marseillaise",
+  "titre": "Il a écrit La Marseillaise",
+  "description": "Rouget de Lisle écrit l’hymne en une nuit, à Strasbourg. La Révolution l’a pourtant mis en prison.",
+  "duree": 43,
+  "date": "2026-12-22",
+  "questions": [
+   "4-47",
+   "csp-1-26"
+  ]
+ },
+ {
+  "slug": "mont-saint-michel",
+  "titre": "Le Mont-Saint-Michel était une prison",
+  "description": "De la Révolution à 1863, l’abbaye a servi de prison. On l’appelait la Bastille des mers.",
+  "duree": 40,
+  "date": "2026-12-22",
+  "questions": [
+   "4-61"
+  ]
+ },
+ {
+  "slug": "guyane-bresil",
+  "titre": "La plus longue frontière de la France",
+  "description": "Ce n’est ni avec l’Espagne, ni avec la Belgique : c’est avec le Brésil, en Guyane.",
+  "duree": 42,
+  "date": "2026-12-22",
+  "questions": [
+   "4-67"
+  ]
+ },
+ {
+  "slug": "guillotine-1977",
+  "titre": "La dernière guillotine : 1977",
+  "description": "La dernière exécution en France date de l’année de Star Wars. La peine de mort est abolie en 1981.",
+  "duree": 42,
+  "date": "2026-12-22",
+  "questions": [
+   "4-22",
+   "cr-4-15",
+   "csp-3-14"
+  ]
+ },
+ {
+  "slug": "manouchian",
+  "titre": "Missak Manouchian, deux fois refusé",
+  "description": "La France lui a refusé la nationalité deux fois. Il est mort pour elle, le 21 février 1944.",
+  "duree": 47,
+  "date": "2026-12-22",
+  "questions": [
+   "4-25"
+  ]
+ },
+ {
+  "slug": "la-nueve",
+  "titre": "Les libérateurs parlaient espagnol",
+  "description": "Le 24 août 1944, les premiers soldats à entrer dans Paris étaient surtout des républicains espagnols : la Nueve.",
+  "duree": 45,
+  "date": "2026-12-22",
+  "questions": [
+   "4-33"
+  ]
+ }
+]

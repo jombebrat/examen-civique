@@ -231,6 +231,15 @@ A real official question, its four options as full-width bordered rows, and a co
 ### Hairline list
 Rows separated by 1px rules with a title in the display face and one muted line under it. Used for the five themes, the guides and the FAQ (with a drawn plus/minus at the end of each question).
 
+### Illustrations
+Cut-paper drawings on a flat pastel ground, one object per picture, no gradients, no outlines. Files: `assets/illustrations/*.webp` (960x600), sources in `tools/illustrations`, mapping to questions and situations in `data/illustrations.json`. Shown on question pages, situations, theme cards and the "learn" step of lessons, never during a quiz or exam. Always shown whole (8:5), never cropped.
+
+### Videos
+Vertical clips (`assets/videos`, list in `data/videos.json`) with a poster and one round play button; nothing loads before the tap. They live on `/videos/` and on the matching question pages. Sources in `tools/clips`.
+
+### Invitation bar
+One slim row at the bottom: mascot, five words, one button, close. Never a panel that covers the text.
+
 ## Do's and Don'ts
 
 ### Do:

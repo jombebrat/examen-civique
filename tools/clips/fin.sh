@@ -1,0 +1,2 @@
+# son + montage : fin.sh 01-joconde nom-final
+cd /home/claude/clips/$1 && PYTHONPATH=.. /home/claude/voix/v/bin/python snd.py && ffmpeg -v error -y -i v.mp4 -i a.wav -map 0:v -map 1:a -c:v copy -af "loudnorm=I=-15:TP=-2,aresample=48000,alimiter=limit=0.75:level=disabled" -c:a aac -b:a 224k -movflags +faststart -shortest coq-civique-$2.mp4 && ffmpeg -hide_banner -i coq-civique-$2.mp4 -af ebur128=peak=true -f null - 2>&1 | grep -E "I:|Peak:|Duration" | tail -3

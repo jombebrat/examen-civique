@@ -1,0 +1,993 @@
+{
+ "marianne": {
+  "alt": "Marianne, coiffée du bonnet phrygien",
+  "questions": [
+   "1-7",
+   "1-8",
+   "1-14",
+   "1-21",
+   "4-13",
+   "csp-1-28",
+   "cr-1-5",
+   "1-19"
+  ]
+ },
+ "drapeau": {
+  "alt": "Drapeau bleu, blanc, rouge",
+  "questions": [
+   "1-10",
+   "1-11",
+   "csp-1-18",
+   "csp-1-25"
+  ]
+ },
+ "devise": {
+  "alt": "Fronton d’un bâtiment public avec la devise Liberté, Égalité, Fraternité",
+  "questions": [
+   "1-9",
+   "1-17",
+   "1-20",
+   "csp-1-4",
+   "csp-1-8",
+   "csp-1-30"
+  ]
+ },
+ "14-juillet": {
+  "alt": "Feu d’artifice du 14 juillet au-dessus de Paris",
+  "questions": [
+   "1-13",
+   "4-4",
+   "csp-1-1",
+   "csp-1-19",
+   "csp-1-27",
+   "csp-4-18",
+   "cr-4-49"
+  ],
+  "principes": [
+   "Fête nationale"
+  ]
+ },
+ "urne": {
+  "alt": "Une enveloppe glissée dans une urne",
+  "questions": [
+   "2-5",
+   "2-6",
+   "2-10",
+   "2-11",
+   "2-12",
+   "2-13",
+   "2-34",
+   "3-8",
+   "csp-2-4",
+   "csp-2-16",
+   "csp-2-22",
+   "csp-2-23",
+   "csp-2-24",
+   "csp-2-29",
+   "cr-2-6",
+   "cr-2-7",
+   "cr-3-19"
+  ],
+  "principes": [
+   "Droit de vote",
+   "Démocratie",
+   "Élections municipales"
+  ]
+ },
+ "maire": {
+  "alt": "Une maire avec son écharpe tricolore devant la mairie",
+  "questions": [
+   "2-4",
+   "2-7",
+   "2-8",
+   "2-9",
+   "2-19",
+   "2-28",
+   "2-29",
+   "csp-2-34",
+   "cr-2-35",
+   "cr-2-36"
+  ],
+  "principes": [
+   "Démocratie locale",
+   "Séances du conseil municipal"
+  ]
+ },
+ "president": {
+  "alt": "Le palais de l’Élysée",
+  "questions": [
+   "2-1",
+   "2-2",
+   "2-21",
+   "2-24",
+   "2-32",
+   "2-38",
+   "2-39",
+   "4-2",
+   "4-18",
+   "csp-2-1",
+   "csp-2-3",
+   "csp-2-15",
+   "csp-2-17",
+   "csp-2-20",
+   "csp-2-31",
+   "csp-2-35",
+   "csp-4-12",
+   "cr-2-2",
+   "cr-2-8",
+   "cr-2-15",
+   "cr-2-26"
+  ],
+  "principes": [
+   "Nomination du Premier ministre"
+  ]
+ },
+ "assemblee": {
+  "alt": "Des députés dans l’hémicycle",
+  "questions": [
+   "2-15",
+   "2-16",
+   "2-20",
+   "2-22",
+   "2-23",
+   "2-25",
+   "4-7",
+   "csp-2-2",
+   "csp-2-12",
+   "csp-2-13",
+   "csp-2-18",
+   "csp-2-19",
+   "csp-2-25",
+   "csp-2-27",
+   "csp-2-37",
+   "cr-2-12"
+  ],
+  "principes": [
+   "Institutions",
+   "Adoption d’une loi"
+  ]
+ },
+ "justice": {
+  "alt": "Une balance, symbole de la justice",
+  "questions": [
+   "2-17",
+   "2-18",
+   "2-26",
+   "2-40",
+   "3-9",
+   "3-10",
+   "3-15",
+   "3-24",
+   "3-30",
+   "3-36",
+   "csp-2-7",
+   "csp-2-8",
+   "csp-2-9",
+   "csp-3-5",
+   "csp-3-8",
+   "cr-2-13"
+  ],
+  "principes": [
+   "Justice",
+   "Défenseur des droits",
+   "Accès à la justice",
+   "Droits de la défense",
+   "Procès équitable",
+   "Jury d’assises"
+  ]
+ },
+ "constitution": {
+  "alt": "Le texte de la Constitution de 1958",
+  "questions": [
+   "2-3",
+   "2-31",
+   "2-33",
+   "3-5",
+   "4-5",
+   "csp-1-7",
+   "csp-3-1",
+   "csp-3-6",
+   "csp-4-4",
+   "csp-4-15",
+   "csp-4-17",
+   "cr-3-8",
+   "cr-3-14",
+   "cr-3-17"
+  ],
+  "principes": [
+   "Question prioritaire de constitutionnalité"
+  ]
+ },
+ "loi": {
+  "alt": "Un livre de loi et un marteau de juge",
+  "questions": [
+   "2-14",
+   "3-2",
+   "3-21",
+   "3-27",
+   "3-32",
+   "3-33",
+   "3-37",
+   "csp-2-6",
+   "csp-2-10",
+   "csp-3-15",
+   "csp-3-19",
+   "csp-3-22",
+   "csp-3-25",
+   "csp-3-28",
+   "cr-2-3",
+   "cr-3-22",
+   "cr-3-24",
+   "cr-3-35",
+   "cr-3-36",
+   "cr-1-12",
+   "3-18",
+   "3-25",
+   "cr-3-31",
+   "cr-3-34"
+  ],
+  "principes": [
+   "Primauté de la loi",
+   "État de droit",
+   "Honnêteté et respect de la loi",
+   "Respect de la loi commune",
+   "Accès au droit",
+   "Prudence"
+  ]
+ },
+ "europe": {
+  "alt": "Le drapeau européen",
+  "questions": [
+   "2-41",
+   "2-42",
+   "2-44",
+   "2-46",
+   "2-47",
+   "2-48",
+   "2-49",
+   "2-52",
+   "2-53",
+   "2-55",
+   "2-56",
+   "2-57",
+   "csp-2-40",
+   "csp-2-41",
+   "csp-2-42"
+  ],
+  "principes": [
+   "Citoyenneté européenne"
+  ]
+ },
+ "ue1957": {
+  "alt": "Un traité européen signé",
+  "questions": [
+   "2-50",
+   "2-51",
+   "4-6",
+   "4-19",
+   "4-24",
+   "csp-4-10"
+  ]
+ },
+ "musique": {
+  "alt": "Un piano et des notes de musique",
+  "questions": [
+   "2-43",
+   "2-54",
+   "4-58",
+   "csp-4-42"
+  ]
+ },
+ "euro": {
+  "alt": "Des billets et des pièces en euros",
+  "questions": [
+   "2-45",
+   "4-32",
+   "5-23",
+   "csp-2-44",
+   "csp-5-7"
+  ],
+  "principes": [
+   "Banque",
+   "Ouverture d’un compte bancaire"
+  ]
+ },
+ "france": {
+  "alt": "La carte de la France métropolitaine",
+  "questions": [
+   "2-30",
+   "2-35",
+   "2-36",
+   "4-62",
+   "4-69",
+   "4-73",
+   "4-74",
+   "4-75",
+   "4-78",
+   "4-79",
+   "4-80",
+   "csp-4-21",
+   "csp-4-22",
+   "csp-4-23",
+   "csp-4-26",
+   "csp-4-30",
+   "csp-4-31",
+   "cr-2-31",
+   "cr-2-34",
+   "cr-4-22",
+   "cr-4-31",
+   "cr-4-32",
+   "cr-4-34",
+   "cr-4-35"
+  ],
+  "principes": [
+   "Géographie"
+  ]
+ },
+ "ecole": {
+  "alt": "Un tableau d’école",
+  "questions": [
+   "1-36",
+   "2-27",
+   "4-3",
+   "4-17",
+   "4-29",
+   "5-10",
+   "5-33",
+   "5-34",
+   "5-36",
+   "5-37",
+   "5-38",
+   "5-39",
+   "5-40",
+   "5-41",
+   "5-42",
+   "csp-1-34",
+   "csp-1-36",
+   "csp-5-26",
+   "csp-5-27",
+   "csp-5-30",
+   "cr-1-10",
+   "cr-1-31",
+   "cr-1-39",
+   "cr-5-22",
+   "cr-5-23",
+   "cr-5-24",
+   "cr-5-25",
+   "cr-5-28",
+   "cr-5-31",
+   "cr-5-32"
+  ],
+  "principes": [
+   "Laïcité à l'école",
+   "École",
+   "Scolarité obligatoire",
+   "Absence scolaire"
+  ]
+ },
+ "famille": {
+  "alt": "Des parents et leur enfant",
+  "questions": [
+   "5-11",
+   "5-26",
+   "5-35",
+   "5-44",
+   "csp-5-25",
+   "csp-3-13",
+   "cr-3-1",
+   "cr-3-13"
+  ],
+  "principes": [
+   "Protection de l'enfant",
+   "Protection de l'enfance",
+   "Droits de l'enfant",
+   "Protection des mineurs"
+  ]
+ },
+ "naissance": {
+  "alt": "Un bébé dans son landau",
+  "questions": [
+   "5-1",
+   "5-6",
+   "5-7",
+   "5-43"
+  ],
+  "principes": [
+   "État civil"
+  ]
+ },
+ "mariage": {
+  "alt": "Deux alliances",
+  "questions": [
+   "5-3",
+   "5-13",
+   "csp-5-4",
+   "cr-3-3"
+  ],
+  "principes": [
+   "Liberté du mariage"
+  ]
+ },
+ "logement": {
+  "alt": "Une maison et une clé",
+  "questions": [
+   "5-2",
+   "cr-5-7"
+  ],
+  "principes": [
+   "Logement",
+   "Logement et loyer",
+   "Respect du domicile"
+  ]
+ },
+ "travail": {
+  "alt": "Un contrat de travail",
+  "questions": [
+   "1-2",
+   "5-22",
+   "5-24",
+   "5-25",
+   "5-27",
+   "5-28",
+   "5-29",
+   "5-30",
+   "5-32",
+   "csp-5-11",
+   "csp-5-14",
+   "csp-1-6",
+   "cr-1-21",
+   "cr-5-17",
+   "cr-5-18",
+   "cr-5-21"
+  ],
+  "principes": [
+   "Travail"
+  ]
+ },
+ "sante": {
+  "alt": "Une carte de santé et un stéthoscope",
+  "questions": [
+   "1-12",
+   "5-12",
+   "5-14",
+   "5-15",
+   "5-16",
+   "5-17",
+   "5-18",
+   "5-19",
+   "5-20",
+   "5-21",
+   "csp-3-12",
+   "csp-5-17",
+   "csp-5-18",
+   "csp-5-19",
+   "csp-5-21",
+   "cr-3-18"
+  ],
+  "principes": [
+   "Santé publique",
+   "Santé"
+  ]
+ },
+ "urgence": {
+  "alt": "Un téléphone et les numéros d’urgence 15, 17, 18 et 112",
+  "questions": [
+   "5-8",
+   "5-9",
+   "csp-5-2",
+   "csp-5-16",
+   "csp-5-20",
+   "csp-3-20"
+  ],
+  "principes": [
+   "Urgence médicale"
+  ]
+ },
+ "dechets": {
+  "alt": "Trois bacs de tri",
+  "questions": [
+   "5-5",
+   "csp-3-17",
+   "csp-3-18",
+   "csp-3-26",
+   "csp-3-27",
+   "cr-3-10",
+   "cr-3-21",
+   "cr-3-23",
+   "cr-3-26",
+   "cr-3-38"
+  ],
+  "principes": [
+   "Environnement",
+   "Dépôt sauvage de déchets"
+  ]
+ },
+ "impots": {
+  "alt": "Une déclaration d’impôts et une calculatrice",
+  "questions": [
+   "1-3",
+   "1-4",
+   "3-22"
+  ],
+  "principes": [
+   "Impôts",
+   "Aides sociales"
+  ]
+ },
+ "route": {
+  "alt": "Une voiture devant un panneau stop",
+  "questions": [
+   "3-19",
+   "3-26",
+   "5-4",
+   "csp-5-3",
+   "cr-5-6"
+  ],
+  "principes": [
+   "Sécurité routière",
+   "Transports en commun"
+  ]
+ },
+ "expression": {
+  "alt": "Un mégaphone",
+  "questions": [
+   "1-5",
+   "1-18",
+   "3-6",
+   "3-14",
+   "3-29",
+   "csp-1-16",
+   "csp-1-23"
+  ],
+  "principes": [
+   "Liberté d'expression",
+   "Liberté de la presse"
+  ]
+ },
+ "manifestation": {
+  "alt": "Des personnes qui manifestent avec des pancartes",
+  "questions": [
+   "3-1",
+   "5-31",
+   "cr-3-12",
+   "cr-5-19"
+  ],
+  "principes": [
+   "Droit de manifester"
+  ]
+ },
+ "laicite": {
+  "alt": "La mairie d’un côté, l’église de l’autre",
+  "questions": [
+   "1-24",
+   "1-25",
+   "1-26",
+   "1-27",
+   "1-28",
+   "1-29",
+   "1-30",
+   "1-31",
+   "1-33",
+   "1-34",
+   "1-35",
+   "1-37",
+   "cr-1-9",
+   "cr-1-35",
+   "1-23",
+   "1-38",
+   "3-16",
+   "csp-1-37",
+   "csp-3-11"
+  ],
+  "principes": [
+   "Laïcité",
+   "Laïcité et ordre public",
+   "Liberté de conscience",
+   "Laïcité et culture",
+   "Neutralité des agents publics"
+  ]
+ },
+ "egalite": {
+  "alt": "Une femme et un homme à égalité",
+  "questions": [
+   "1-22"
+  ],
+  "principes": [
+   "Égalité femmes-hommes",
+   "Égalité professionnelle",
+   "Égalité",
+   "Égalité salariale",
+   "Non-discrimination"
+  ]
+ },
+ "fraternite": {
+  "alt": "Cinq personnes côte à côte",
+  "questions": [
+   "1-15",
+   "3-20",
+   "csp-1-5",
+   "cr-1-1",
+   "cr-1-15"
+  ],
+  "principes": [
+   "Lutte contre le racisme",
+   "Fraternité",
+   "Vivre ensemble",
+   "Solidarité",
+   "Vie en société",
+   "Intégration",
+   "Citoyenneté",
+   "Fraternité et secours",
+   "Égalité d’accès aux services publics",
+   "Devoirs civiques",
+   "Représentation"
+  ]
+ },
+ "police": {
+  "alt": "Un policier",
+  "questions": [
+   "csp-3-23",
+   "csp-3-24",
+   "cr-3-28",
+   "cr-3-37"
+  ],
+  "principes": [
+   "Ordre public"
+  ]
+ },
+ "identite": {
+  "alt": "Une carte d’identité",
+  "questions": [
+   "3-28",
+   "cr-1-3",
+   "3-31",
+   "csp-3-21"
+  ]
+ },
+ "bastille": {
+  "alt": "La forteresse de la Bastille en 1789",
+  "questions": [
+   "3-3",
+   "3-4",
+   "3-11",
+   "3-12",
+   "4-11",
+   "csp-3-4",
+   "csp-3-10",
+   "cr-4-11"
+  ]
+ },
+ "couronne": {
+  "alt": "Une couronne royale",
+  "questions": [
+   "4-9",
+   "4-10"
+  ]
+ },
+ "versailles": {
+  "alt": "Le château de Versailles sous un soleil",
+  "questions": [
+   "4-42",
+   "cr-4-1"
+  ]
+ },
+ "napoleon": {
+  "alt": "Napoléon en mosaïque",
+  "questions": [
+   "4-1",
+   "4-12",
+   "csp-4-2"
+  ]
+ },
+ "abolition": {
+  "alt": "Une chaîne brisée et la date 1848",
+  "questions": [
+   "4-27",
+   "4-28",
+   "4-34",
+   "4-35"
+  ]
+ },
+ "11-novembre": {
+  "alt": "L’Arc de triomphe et un bleuet",
+  "questions": [
+   "4-21",
+   "4-26",
+   "csp-4-19",
+   "cr-4-17"
+  ],
+  "principes": [
+   "Mémoire de la Grande Guerre",
+   "Commémoration du 8 mai"
+  ]
+ },
+ "18-juin": {
+  "alt": "Un poste de radio et la date du 18 juin 1940",
+  "questions": [
+   "4-14"
+  ]
+ },
+ "debarquement": {
+  "alt": "Des bateaux devant une plage de Normandie, le 6 juin 1944",
+  "questions": [
+   "4-8",
+   "cr-4-18"
+  ]
+ },
+ "liberation": {
+  "alt": "L’Hôtel de Ville de Paris et les cloches de la Libération",
+  "questions": [
+   "4-20",
+   "4-23",
+   "4-33"
+  ]
+ },
+ "resistance": {
+  "alt": "Des tracts au-dessus des toits de Paris",
+  "questions": [
+   "4-25"
+  ]
+ },
+ "memoire": {
+  "alt": "Une bougie du souvenir",
+  "questions": [
+   "1-32",
+   "3-35",
+   "4-15",
+   "cr-4-6"
+  ],
+  "principes": [
+   "Mémoire",
+   "Mémoire nationale"
+  ]
+ },
+ "vote-des-femmes": {
+  "alt": "Des femmes devant une urne en 1945",
+  "questions": [
+   "4-30"
+  ]
+ },
+ "badinter": {
+  "alt": "Portrait de Robert Badinter",
+  "questions": [
+   "4-22",
+   "csp-3-14",
+   "cr-4-10",
+   "cr-4-15"
+  ]
+ },
+ "tour-eiffel": {
+  "alt": "La tour Eiffel au-dessus des toits",
+  "questions": [
+   "4-48",
+   "csp-4-46"
+  ]
+ },
+ "paris": {
+  "alt": "La Seine à Paris",
+  "questions": [
+   "4-83",
+   "csp-4-24",
+   "csp-4-25",
+   "cr-4-37",
+   "cr-4-33"
+  ]
+ },
+ "notre-dame": {
+  "alt": "La cathédrale Notre-Dame de Paris",
+  "questions": [
+   "cr-4-45",
+   "4-45"
+  ],
+  "principes": [
+   "Patrimoine"
+  ]
+ },
+ "victor-hugo": {
+  "alt": "Victor Hugo et Notre-Dame de Paris",
+  "questions": [
+   "4-36"
+  ]
+ },
+ "mont-saint-michel": {
+  "alt": "Le Mont-Saint-Michel",
+  "questions": [
+   "4-61"
+  ],
+  "principes": [
+   "Patrimoine mondial"
+  ]
+ },
+ "joconde": {
+  "alt": "Des visiteurs devant la Joconde",
+  "questions": [
+   "4-41",
+   "4-60",
+   "csp-4-43"
+  ]
+ },
+ "lascaux": {
+  "alt": "Un taureau peint sur la paroi d’une grotte",
+  "questions": [
+   "4-43"
+  ]
+ },
+ "nympheas": {
+  "alt": "Des nymphéas et un pont japonais",
+  "questions": [
+   "4-44"
+  ]
+ },
+ "peintre": {
+  "alt": "Un chevalet et une palette",
+  "questions": [
+   "4-37",
+   "4-40",
+   "4-56",
+   "4-59",
+   "csp-4-40"
+  ],
+  "principes": [
+   "Culture"
+  ]
+ },
+ "sculpteur": {
+  "alt": "Un buste en pierre et un ciseau de sculpteur",
+  "questions": [
+   "4-57"
+  ]
+ },
+ "ecrivain": {
+  "alt": "Un livre ouvert et une plume",
+  "questions": [
+   "4-51",
+   "4-52",
+   "4-53",
+   "4-54",
+   "4-55",
+   "csp-4-44",
+   "csp-4-45",
+   "csp-1-21",
+   "csp-1-22",
+   "cr-4-46",
+   "cr-4-39",
+   "cr-4-44"
+  ],
+  "principes": [
+   "Langues",
+   "Langues régionales et langue de la République"
+  ]
+ },
+ "theatre": {
+  "alt": "Deux masques de théâtre",
+  "questions": [
+   "4-50"
+  ]
+ },
+ "cuisine": {
+  "alt": "Une marmite de pot-au-feu",
+  "questions": [
+   "4-38"
+  ]
+ },
+ "sciences": {
+  "alt": "Un flacon de laboratoire et une médaille",
+  "questions": [
+   "4-39"
+  ]
+ },
+ "baker": {
+  "alt": "Joséphine Baker",
+  "questions": [
+   "csp-4-41"
+  ]
+ },
+ "marseillaise": {
+  "alt": "Une note coiffée d’un bicorne chante sur une portée",
+  "questions": [
+   "1-1",
+   "4-47",
+   "csp-1-17",
+   "csp-1-26",
+   "cr-1-6"
+  ],
+  "principes": [
+   "Symboles de la République"
+  ]
+ },
+ "maillot": {
+  "alt": "Le maillot bleu de l’équipe de France avec le coq",
+  "questions": [
+   "1-16"
+  ]
+ },
+ "coq": {
+  "alt": "Un coq en mosaïque",
+  "questions": [
+   "csp-1-15"
+  ]
+ },
+ "montagne": {
+  "alt": "Un skieur dans les Alpes",
+  "questions": [
+   "4-49",
+   "4-65",
+   "4-76",
+   "4-82"
+  ]
+ },
+ "guyane": {
+  "alt": "La carte de la Guyane et sa frontière avec le Brésil",
+  "questions": [
+   "4-67"
+  ]
+ },
+ "fusee": {
+  "alt": "Une fusée sur son pas de tir à Kourou",
+  "questions": [
+   "4-68"
+  ]
+ },
+ "ile": {
+  "alt": "Une île tropicale",
+  "questions": [
+   "4-63",
+   "4-64",
+   "4-66",
+   "4-71",
+   "4-77",
+   "4-81",
+   "csp-4-32"
+  ]
+ },
+ "outre-mer": {
+  "alt": "La carte du monde avec les territoires français d’outre-mer",
+  "questions": [
+   "4-72"
+  ]
+ },
+ "telephone": {
+  "alt": "Un téléphone et un bouclier de protection",
+  "questions": [
+   "1-6",
+   "3-17",
+   "3-34",
+   "cr-3-20"
+  ],
+  "principes": [
+   "Respect d'autrui en ligne",
+   "Vie privée",
+   "Droit à l’image et vie privée",
+   "Arnaque par SMS ou mail"
+  ]
+ },
+ "secours": {
+  "alt": "Une bouée de sauvetage",
+  "questions": [
+   "3-23",
+   "csp-3-29",
+   "cr-3-30",
+   "cr-3-32"
+  ],
+  "principes": [
+   "Secours",
+   "Violences conjugales",
+   "Harcèlement",
+   "Intégrité du corps"
+  ]
+ },
+ "prefet": {
+  "alt": "Un préfet devant la préfecture",
+  "questions": [
+   "2-37",
+   "csp-2-36"
+  ],
+  "principes": [
+   "Administration",
+   "Démarches"
+  ]
+ },
+ "pantheon": {
+  "alt": "Le Panthéon"
+ }
+}
