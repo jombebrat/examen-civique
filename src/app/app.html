@@ -952,7 +952,9 @@ function offerFilm() {
     const d = document.createElement("aside"); d.id = "filmbar"; d.className = "filmbar"; d.setAttribute("aria-label", "Le film");
     d.innerHTML = filmLink(0, "barre", "Toutes les réponses en un film", "38 min, gratuit, sur YouTube") + `<button type="button" class="x" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
     document.body.appendChild(d); d.querySelector(".x").onclick = () => closeFilm("non");
-    requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add("on")));
+    // La barre monte quand l'image est prête (ou après 2 s si la connexion est lente)
+    const im = d.querySelector("img"), up = () => d.classList.add("on"); im.loading = "eager";
+    Promise.race([im.decode ? im.decode().catch(() => {}) : 0, new Promise(r => setTimeout(r, 2000))]).then(() => requestAnimationFrame(up));
   }, 3000);
 }
 document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("[data-film]"); if (a) { track("film-" + a.dataset.film); closeFilm("vu"); } });
