@@ -213,6 +213,23 @@ h2.sec{ font-family:var(--display); font-weight:700; font-size:20px; margin:28px
 .go2.main{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
 .go2.main .ic{ background:color-mix(in srgb, var(--on-accent) 18%, transparent); color:var(--on-accent); } .go2.main .s, .go2.main .go{ color:var(--on-accent); opacity:.85; }
 
+/* ---------- Le film (YouTube) : simple lien, rien n'est chargé depuis YouTube sur le site ---------- */
+.filml{ display:grid; grid-template-columns:108px minmax(0,1fr); gap:12px; align-items:center; text-align:left; text-decoration:none; color:var(--ink);
+  background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:8px; }
+.filml:hover{ border-color:var(--c, var(--accent)); }
+.filml .im{ position:relative; display:block; width:108px; height:61px; } .filml .im img{ display:block; width:108px; height:61px; margin:0; border-radius:7px; object-fit:cover; }
+.filml .im i{ position:absolute; right:5px; bottom:5px; width:24px; height:24px; border-radius:50%; background:var(--red); display:grid; place-items:center; }
+.filml .im i svg{ width:11px; height:11px; margin-left:2px; fill:#fff; }
+.filml b{ display:block; font-size:16px; line-height:1.25; } .filml .m{ display:block; font-size:14px; color:var(--muted); margin-top:2px; }
+.nodes .filml{ width:100%; max-width:420px; margin:0 0 8px; }
+.lesson-done .filml{ margin:16px 0 0; }
+.filmbar{ position:fixed; z-index:30; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); max-width:480px; margin:0 auto;
+  display:grid; grid-template-columns:minmax(0,1fr) 44px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:16px;
+  box-shadow:0 10px 30px rgba(20,32,60,.22); transform:translateY(calc(100% + 40px)); transition:transform .45s cubic-bezier(.2,.8,.2,1); }
+.filmbar.on{ transform:none; }
+.filmbar .filml{ border:0; background:none; padding:10px 0 10px 10px; }
+.filmbar .x{ width:44px; height:44px; border:0; background:none; color:var(--muted); display:grid; place-items:center; cursor:pointer; align-self:start; }
+@media (prefers-reduced-motion:reduce){ .filmbar{ transition:none; } }
 /* ---------- Parcours : leçon du jour et chemin des leçons ---------- */
 .today{ display:grid; grid-template-columns:minmax(0,1fr); gap:14px; }
 .today .coq{ width:68px; height:68px; border-radius:20px; background:#fff; object-fit:cover; }
@@ -921,6 +938,24 @@ function renderToday() {
   }
   box.innerHTML = head + goal + dateHtml();
 }
+/* Le film « Une nuit dans la mairie » : cinq portes, une par thème. Un simple lien vers YouTube, à la bonne minute. */
+const FILM = { id: "oxNFzsho52E", img: "__ASSETS__/film/examen-civique-film.webp", t: { 1: [62, 7], 2: [495, 7], 3: [893, 7], 4: [1301, 8], 5: [1806, 7] } };
+const filmLink = (t, where, title, sub) => `<a class="filml" href="https://www.youtube.com/watch?v=${FILM.id}${t ? `&amp;t=${FILM.t[t][0]}s` : ""}" target="_blank" rel="noopener" data-film="${where}"${t ? ` style="--c:${tcol(t)}"` : ""}>
+  <span class="im"><img src="${FILM.img}" width="108" height="61" alt="" loading="lazy"><i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0l10 6-10 6z"/></svg></i></span><span><b>${title}</b><span class="m">${sub}</span></span></a>`;
+const FILM_KEY = "coq:film";
+function closeFilm(v) { lsSet(FILM_KEY, v); const b = $("#filmbar"); if (b) { b.classList.remove("on"); setTimeout(() => b.remove(), 500); } }
+function offerFilm() {
+  const n = lsGet(FILM_KEY); if (n === "vu" || n === "non" || +n >= 3 || $("#filmbar")) return;
+  setTimeout(() => {
+    if (S || $("#filmbar")) return;
+    lsSet(FILM_KEY, String((+n || 0) + 1));
+    const d = document.createElement("aside"); d.id = "filmbar"; d.className = "filmbar"; d.setAttribute("aria-label", "Le film");
+    d.innerHTML = filmLink(0, "barre", "Toutes les réponses en un film", "38 min, gratuit, sur YouTube") + `<button type="button" class="x" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+    document.body.appendChild(d); d.querySelector(".x").onclick = () => closeFilm("non");
+    requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add("on")));
+  }, 3000);
+}
+document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("[data-film]"); if (a) { track("film-" + a.dataset.film); closeFilm("vu"); } });
 const OFFS = [0, 44, 66, 44, 0, -44, -66, -44];
 const ICON_OK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
 const ICON_AGAIN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg>`;
@@ -935,7 +970,7 @@ function renderPath() {
     return `<details class="unit" style="--c:${tcol(u.t)}"${u.t === openT ? " open" : ""}>
       <summary><span class="un">0${u.t}</span><span><span class="ut">${u.name}</span><span class="us">${done} / ${u.lessons.length} leçons terminées</span><span class="mini"><span style="width:${u.lessons.length ? 100 * done / u.lessons.length : 0}%"></span></span></span>
       <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></summary>
-      <div class="nodes">${u.lessons.map((l, j) => {
+      <div class="nodes">${FILM.t[u.t] ? filmLink(u.t, "theme-" + u.t, `Le thème ${u.t} en film`, `${FILM.t[u.t][1]} min et 3 questions`) : ""}${u.lessons.map((l, j) => {
         const s = st[j], isNext = nx && l.key === nx.key;
         const cls = ["node", l.kind === "sit" ? "prac" : "", isNext ? "next" : s === "done" ? "done" : s === "review" ? "review" : ""].filter(Boolean).join(" ");
         const inner = s === "done" && !isNext ? ICON_OK : s === "review" && !isNext ? ICON_AGAIN : l.kind === "sit" ? ICON_SIT : l.i;
@@ -952,6 +987,7 @@ function startLesson(key) {
   const learn = l.kind === "know";
   S = { mode: "lesson", l, phase: learn ? "learn" : "quiz", li: 0, queue: shuffle([...l.cards]), qi: 0, opts: null, pick: null, first: {}, tries: {}, done: 0, cur: null };
   if (!learn) prepQuestion();
+  { const b = $("#filmbar"); if (b) b.remove(); }
   show("study"); renderLesson();
 }
 /* Révision du jour : même déroulé que le quiz d'une leçon, une erreur revient à la fin */
@@ -1027,7 +1063,7 @@ function renderLesson() {
     <div class="stats"><div class="stat"><b>${firstOk} / ${n}</b><span>du premier coup</span></div><div class="stat"><b>${sk}</b><span>jour${sk > 1 ? "s" : ""} de suite</span></div></div>
     <div class="lbl">Objectif du jour : ${Math.min(todayCount(), dayGoal())} / ${dayGoal()} questions</div>${goalBar()}
     ${nudge}
-    <div class="row-btns">${nx ? `<button class="btn primary" data-act="lesson" data-l="${nx.key}">Leçon suivante</button>` : `<button class="btn primary" data-act="start-exam">Faire un examen blanc</button>`}<button class="btn" data-act="home">Mon parcours</button></div></div>`;
+    <div class="row-btns">${nx ? `<button class="btn primary" data-act="lesson" data-l="${nx.key}">Leçon suivante</button>` : `<button class="btn primary" data-act="start-exam">Faire un examen blanc</button>`}<button class="btn" data-act="home">Mon parcours</button></div>${FILM.t[l.t] ? filmLink(l.t, "fin-" + l.t, `Revoir le thème ${l.t} en film`, `${FILM.t[l.t][1]} min, sur YouTube`) : ""}</div>`;
 }
 /* Après une bonne réponse, on passe tout seul à la suite (un peu plus tard si l'aide EN/AR est affichée).
    Après une erreur, on laisse le temps de lire la bonne réponse : « Continuer » reste à toucher. */
@@ -1433,7 +1469,7 @@ document.addEventListener("keydown", e => {
 showTab(TAB);
 paintHelpButtons();
 if (HELP) { lsSet("coq:aide", HELP); loadHelp(HELP); }
-refreshHome();
+refreshHome(); offerFilm();
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initAccount); else initAccount();
 // Lien direct vers une leçon (pages des questions) : ?lecon=1-3
 if (LESSON[PARAMS.get("lecon")]) {
