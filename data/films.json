@@ -1,0 +1,74 @@
+{
+  "chaine": {
+    "nom": "@Coq.Civique",
+    "url": "https://www.youtube.com/channel/UC5rZG3X2G1R2scXPlOusPAw"
+  },
+  "films": [
+    {
+      "id": "oO7y3bMjB6Q",
+      "titre": "« On revient vous chercher. » Elle a attendu quinze ans.",
+      "image": "tromelin",
+      "de": "2027-01-02T16:00:00+01:00"
+    },
+    {
+      "id": "xJgbRI_ob3M",
+      "titre": "Il envoie une fausse bombe pour plaire. Il prend 35 ans.",
+      "image": "latude",
+      "de": "2027-01-01T16:00:00+01:00"
+    },
+    {
+      "id": "zh0-4vAS7c8",
+      "titre": "300 familles jurent que c’est leur fils. Lui ne sait plus qui il est.",
+      "image": "mangin",
+      "de": "2026-12-31T16:00:00+01:00"
+    },
+    {
+      "id": "coPoE7Jlwwc",
+      "titre": "Il avait une place dans le canot. Il a choisi le radeau de la Méduse.",
+      "image": "meduse",
+      "de": "2026-12-30T16:00:00+01:00"
+    },
+    {
+      "id": "ERZRf16ogsw",
+      "titre": "Elle vit avec son mari. Et si ce n’était pas lui ?",
+      "image": "martin-guerre",
+      "de": "2026-12-29T16:00:00+01:00"
+    },
+    {
+      "id": "eQ81tsbIP_k",
+      "titre": "Demain, on coupe la tête de votre mari. Il vous reste… une robe.",
+      "image": "lavalette",
+      "de": "2026-12-28T16:00:00+01:00"
+    },
+    {
+      "id": "EN1t5h31gYo",
+      "titre": "Sous le lit de Louis XIV : l’homme que le roi n’a jamais pardonné",
+      "image": "lauzun",
+      "de": "2026-12-27T16:00:00+01:00"
+    },
+    {
+      "id": "Ee3lGuuc0vw",
+      "titre": "Le roi dit que la Bête est morte. Deux mois plus tard, elle revient.",
+      "image": "gevaudan",
+      "de": "2026-12-26T16:00:00+01:00"
+    },
+    {
+      "id": "PIeR8rTtNPA",
+      "titre": "Dire « bonne année » en 1794 : que risquiez-vous vraiment ?",
+      "image": "nouvel-an-1794",
+      "de": "2026-12-25T13:08:00+01:00"
+    },
+    {
+      "id": "4QIA3cHMUkA",
+      "titre": "Ce menu de Noël 1870 est célèbre. Un détail ne colle pas.",
+      "image": "noel-1870",
+      "de": "2026-12-24T12:00:00+01:00"
+    },
+    {
+      "id": "PEuGMfK73P4",
+      "titre": "Votre mètre est faux. Un homme est mort avec ce secret.",
+      "image": "metre",
+      "de": "2026-12-24T10:00:00+01:00"
+    }
+  ]
+}

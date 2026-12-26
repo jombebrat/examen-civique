@@ -11,6 +11,7 @@ Site de révision pour l’examen civique, publié sur https://coqcivique.com : 
 | `data/situations.json` | Mises en situation (exercices rédigés par Coq Civique, non officiels), générées par `tools/situations/generer.py`. |
 | `data/en.json` | Aide en anglais de l’application (bouton « EN ») : questions, réponses, explications et mises en situation. Générée par `python3 tools/en/generer.py` à partir des fichiers de `tools/en/`. |
 | `data/ar.json` | Aide en arabe (bouton « AR »), même structure. Générée par `python3 tools/ar/generer.py` à partir des fichiers de `tools/ar/`. |
+| `data/films.json` | Films de la chaîne YouTube montrés sur l’accueil, du plus récent au plus ancien : identifiant, titre, image (`assets/film/`), date de sortie. L’accueil montre les 3 derniers films déjà sortis. |
 | `content/guides/`, `content/pages/` | Guides et pages (À propos, plan en 7 jours, conditions d’utilisation) en HTML simple, avec un en-tête JSON (titre, description, date). |
 | `content/en/` | Page en anglais (`/en/`), reliée à l’accueil par les balises hreflang. |
 | `content/ar/` | Page en arabe (`/ar/`, de droite à gauche), reliée de la même façon. |

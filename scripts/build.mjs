@@ -222,6 +222,7 @@ ${body}
       <a href="${href("/guide/")}">Tous les guides</a></div>
     <div><h3>Le site</h3>
       <a href="${href("/a-propos/")}">À propos</a>
+      <a href="https://www.youtube.com/channel/UC5rZG3X2G1R2scXPlOusPAw" target="_blank" rel="noopener" data-ev="pied-youtube">Chaîne YouTube</a>
       <a href="${href("/mises-a-jour/")}">Mises à jour</a>
       <a href="${href("/conditions-utilisation/")}">Conditions d’utilisation</a>
       <a href="${href("/mentions-legales/")}">Mentions légales et confidentialité</a>
@@ -263,6 +264,35 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInte
 A.call(document.querySelectorAll(".home .shead,.home .list-card,.home .theme-card,.home .clips-row,.home .modes-3>div,.home .story,.home .livret,.home .guides li")).forEach(function(x){if(x.getBoundingClientRect().top<H)return;var p=x.parentNode.children,i=A.call(p).indexOf(x);x.style.setProperty("--d",x.classList.contains("shead")?"0ms":Math.min(i,5)*(innerWidth>700?70:0)+"ms");x.classList.add("rv");io.observe(x)});
 var nb=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;nb.unobserve(e.target);var n=e.target.firstChild,t=n.data,m=/^\\d+/.exec(t);if(!m)return;var v=+m[0],r=t.slice(m[0].length),t0=null;function f(now){if(t0===null)t0=now;var k=Math.min(1,(now-t0)/900);n.data=k<1?Math.round(v*(1-Math.pow(1-k,3)))+r:t;if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)})},{threshold:.6});
 A.call(document.querySelectorAll(".home .fact b")).forEach(function(x){nb.observe(x)})})();`;
+// Le film « Une nuit dans la mairie » (YouTube) : cinq portes, une par thème, avec la minute et la durée. Mêmes valeurs dans src/app/app.html (FILM).
+// Simple lien : rien n'est chargé depuis YouTube sur le site.
+const FILM = { id: "oxNFzsho52E", min: 38, t: { 1: [62, 7], 2: [495, 7], 3: [893, 7], 4: [1301, 8], 5: [1806, 7] } };
+const filmUrl = (t) => `https://www.youtube.com/watch?v=${FILM.id}${t ? `&amp;t=${FILM.t[t][0]}s` : ""}`;
+// Chaîne YouTube : data/films.json, du plus récent au plus ancien. La page montre les 3 derniers films déjà sortis (date « de ») au moment de la visite.
+const CHAINE = JSON.parse(readFileSync(join(ROOT, "data/films.json"), "utf8"));
+const chaineBloc = () => {
+  let n = 0;
+  return `<div class="chaine">
+    <div class="chaine-h"><div><h3>Nos films d’histoire sur YouTube</h3><p>${typo("Des histoires vraies, avec les documents d’époque.")}</p></div>
+      <a class="btn" href="${CHAINE.chaine.url}?sub_confirmation=1" target="_blank" rel="noopener" data-ev="accueil-chaine-abonner">S’abonner à la chaîne</a></div>
+    <ul class="films" id="films">${CHAINE.films.map((f) => `<li data-de="${f.de}"${Date.parse(f.de) <= Date.now() && n++ < 3 ? "" : " hidden"}><a href="https://www.youtube.com/watch?v=${f.id}" target="_blank" rel="noopener" data-ev="accueil-chaine-${f.image}"><img src="${href(`/assets/film/${f.image}.webp`)}" width="640" height="360" alt="" loading="lazy" decoding="async"><b>${typo(f.titre)}</b></a></li>`).join("")}</ul>
+    <p class="more"><a href="${CHAINE.chaine.url}/videos" target="_blank" rel="noopener" data-ev="accueil-chaine-tous">Voir tous les films sur la chaîne ${esc(CHAINE.chaine.nom)}</a></p>
+    <script>(function(){var n=0,t=Date.now();document.querySelectorAll("#films li").forEach(function(x){x.hidden=!(Date.parse(x.getAttribute("data-de"))<=t&&n++<3)})})();</script>
+  </div>`;
+};
+const filmBand = () => `<section class="band" id="film">
+  <div class="film">
+    <a class="film-img" href="${filmUrl()}" target="_blank" rel="noopener" data-ev="accueil-film-image" aria-label="Voir le film sur YouTube">
+      <img src="${href("/assets/film/examen-civique-film.webp")}" srcset="${href("/assets/film/examen-civique-film.webp")} 640w, ${href("/assets/film/examen-civique-film-1280.webp")} 1280w" sizes="(max-width: 860px) 100vw, 580px" width="1280" height="720" alt="" loading="lazy" decoding="async"><i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0l10 6-10 6z"/></svg></i></a>
+    <div class="film-txt">
+      <h2>${typo("Toutes les réponses en un film")}</h2>
+      <p>${typo("Une nuit, enfermé dans la mairie. Cinq portes, cinq thèmes. Et l’examen est à 9 heures.")}</p>
+      <ul>${themes.map((t) => `<li><a href="${filmUrl(t.id)}" target="_blank" rel="noopener" data-ev="accueil-film-${t.id}" style="--c:var(--t${t.id})"><b>${t.id}</b><span>${typo(t.titre_court)}</span><small>${FILM.t[t.id][1]}\u00a0min</small></a></li>`).join("")}</ul>
+      <a class="btn primary" href="${filmUrl()}" target="_blank" rel="noopener" data-ev="accueil-film">${typo(`Voir le film, ${FILM.min} min`)}</a>
+    </div>
+  </div>
+  ${chaineBloc()}
+</section>`;
 function home() {
   const rows = themes.map((t) => {
     const qs = byTheme(t.id);
@@ -313,6 +343,8 @@ function home() {
   </div>
   <div class="paysage-w" data-anime>${PAYSAGE}</div>
 </section>
+
+${filmBand()}
 
 <section class="band alt" id="listes">
   <div class="shead"><h2>Choisissez votre liste</h2>
