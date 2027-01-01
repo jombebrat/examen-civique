@@ -324,7 +324,7 @@ function home() {
       <p class="lead">${typo("Les questions officielles, apprises pas à pas avec une appli 100 % gratuite et sans inscription.")}</p>
       <div class="ctas"><a class="btn primary big" href="${href("/reviser/")}" data-ev="accueil-cta-apprendre">Commencer à apprendre</a>
         <p class="alt-links"><a href="${href("/preparer-examen-civique-en-7-jours/")}" data-ev="accueil-cta-plan">Mon plan en 7 jours</a><a href="${href("/examen-civique-pdf/")}" data-ev="accueil-cta-pdf">Les PDF gratuits</a></p></div>
-      <ul class="trust"><li>${CHECK}100 % gratuit</li><li>${CHECK}Sans inscription</li><li>${CHECK}Listes officielles 2026</li></ul>
+      <ul class="trust"><li>${CHECK}100 % gratuit</li><li>${CHECK}Sans inscription</li><li>${CHECK}À jour pour 2027</li></ul>
       <p class="proof" data-chiffres hidden></p>
     </div>
     <section class="hq" id="hq" aria-labelledby="hq-t">
@@ -422,8 +422,8 @@ ${faq.map(([q, a]) => `<details><summary>${typo(q)}</summary><p>${typo(a)}</p></
     { "@context": "https://schema.org", "@type": "Organization", name: NAME, url: abs("/"), logo: abs("/assets/icon-512.png"), founder: { "@type": "Person", name: "Jovan Pavlovic" } },
   ];
   write("/", layout({
-    title: brand(`Examen civique 2026 : questions officielles et QCM gratuit`),
-    description: `Préparez l’examen civique 2026 gratuitement, sans inscription : questions officielles et réponses, leçons de 5 minutes, QCM, examens blancs et PDF.`,
+    title: brand(`Examen civique 2027 : questions officielles et QCM gratuit`),
+    description: `Préparez l’examen civique 2027 gratuitement, sans inscription : questions officielles et réponses, leçons de 5 minutes, QCM, examens blancs et PDF.`,
     path: "/", body, jsonld: ld, wide: true, alternates: ALTS,
   }));
 }
@@ -680,9 +680,9 @@ ${parts}
 function pdfPage() {
   const path = "/examen-civique-pdf/";
   const items = [["Accueil", "/"], ["Livrets PDF", path]];
-  const desc = "Examen civique 2026 en PDF gratuit, sans inscription : questions officielles et réponses (naturalisation, carte de résident, CSP) et sujets corrigés.";
+  const desc = "Examen civique 2027 en PDF gratuit, sans inscription : questions officielles et réponses (naturalisation, carte de résident, CSP) et sujets corrigés.";
   write(path, layout({
-    title: brand(`Examen civique 2026 PDF gratuit : questions et réponses`),
+    title: brand(`Examen civique 2027 PDF gratuit : questions et réponses`),
     description: desc, path, jsonld: [breadcrumbLd(items)],
     body: `${crumbs(items)}<article class="prose"><h1>${typo("Examen civique en PDF : les questions et réponses à imprimer")}</h1><p class="meta-line">À imprimer, gratuit</p>
 <p class="lead">${typo("Un livret par liste officielle : toutes les questions de votre démarche avec leur réponse, à imprimer pour réviser loin des écrans, seul ou en famille. Gratuit, sans inscription.")}</p>

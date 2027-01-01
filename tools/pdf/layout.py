@@ -318,7 +318,7 @@ def build_cover():
   <div class="flag"><span style="background:#1F4E9C"></span><span style="background:#E9ECF2"></span><span style="background:#C8102E"></span></div>
   <div class="inner">
     <div class="brandline"><img class="blogo" src="{logo_data_uri()}" alt=""><div><div class="bname">{BRAND}</div><div class="bkind">Fiches de révision · {LIST_NAME}</div></div></div>
-    <h1>Examen<br>civique <em>2026</em></h1>
+    <h1>Examen<br>civique <em>2027</em></h1>
     <div class="subtitle">Les {total} questions officielles de connaissance, avec leurs réponses expliquées.</div>
     <div class="rule"></div>
     <div class="basis">{T(BASIS + LIST_SOURCE)}</div>
